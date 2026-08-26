@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="description" content="HEMZO Resin Art & Crafts — Premium handmade resin jewellery, flower pendants, animal art, earrings, keychains and personalized creations.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="HEMZO Resin Art & Crafts — premium handmade resin art, flower pendants, resin animals, earrings, keychains and home décor.">
 <title>HEMZO | Resin Art & Crafts</title>
 
 <style>
@@ -11,749 +12,768 @@
   --bg:#050505;
   --bg2:#0b0b0d;
   --card:#111114;
+  --card2:#17171a;
   --gold:#d9a441;
   --gold2:#ffe29a;
   --white:#fff;
-  --muted:#a8a8ad;
-  --line:rgba(255,210,120,.18);
+  --muted:#999;
+  --line:rgba(255,210,100,.16);
   --shadow:0 20px 60px rgba(0,0,0,.55);
 }
 
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
-html{
-  scroll-behavior:smooth;
-}
+html{scroll-behavior:smooth}
 
 body{
-  font-family:Arial,Helvetica,sans-serif;
   background:
-    radial-gradient(circle at 50% -10%,rgba(177,119,25,.18),transparent 35%),
+    radial-gradient(circle at 50% 0%,rgba(130,80,0,.13),transparent 30%),
     var(--bg);
   color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
   overflow-x:hidden;
 }
 
-button,
-input{
-  font:inherit;
-}
+button,input{font:inherit}
 
-button{
-  cursor:pointer;
-}
+button{cursor:pointer}
 
-a{
-  color:inherit;
-  text-decoration:none;
-}
-
-/* TOP BAR */
+a{text-decoration:none;color:inherit}
 
 .topbar{
-  text-align:center;
-  padding:9px 15px;
-  background:#000;
+  height:32px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#080808;
   border-bottom:1px solid var(--line);
   color:var(--gold2);
-  font-size:12px;
-  letter-spacing:1.5px;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2px;
 }
-
-/* HEADER */
 
 header{
   position:sticky;
   top:0;
   z-index:1000;
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5%;
   background:rgba(5,5,5,.92);
   backdrop-filter:blur(18px);
   border-bottom:1px solid var(--line);
 }
 
-.nav{
-  max-width:1250px;
-  margin:auto;
-  min-height:78px;
-  padding:12px 22px;
+.brand{
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  gap:20px;
+  gap:12px;
 }
 
-.logo{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  min-width:max-content;
-}
-
-.logo-mark{
-  width:48px;
-  height:48px;
+.logoMark{
+  width:42px;
+  height:42px;
   border:1px solid var(--gold);
   border-radius:50%;
   display:grid;
   place-items:center;
-  background:
-    radial-gradient(circle at 35% 25%,#5b3b09,transparent 35%),
-    linear-gradient(145deg,#050505,#1c1509);
-  box-shadow:
-    0 0 20px rgba(218,164,65,.18),
-    inset 0 0 18px rgba(218,164,65,.12);
-}
-
-.logo-mark span{
   color:var(--gold2);
   font-family:Georgia,serif;
-  font-size:21px;
+  font-size:17px;
   font-weight:bold;
-  letter-spacing:-3px;
+  box-shadow:0 0 25px rgba(217,164,65,.18);
+  position:relative;
 }
 
-.logo-text strong{
+.logoMark:after{
+  content:"";
+  position:absolute;
+  inset:4px;
+  border:1px solid rgba(255,226,154,.3);
+  border-radius:50%;
+}
+
+.brandText strong{
   display:block;
   font-family:Georgia,serif;
-  font-size:24px;
-  letter-spacing:4px;
-  color:var(--gold2);
+  letter-spacing:3px;
+  font-size:19px;
 }
 
-.logo-text small{
+.brandText span{
   display:block;
-  color:#aaa;
-  font-size:8px;
-  letter-spacing:3px;
+  color:#888;
+  font-size:7px;
+  letter-spacing:2px;
   margin-top:3px;
 }
 
-.nav-links{
+nav{
   display:flex;
-  gap:26px;
+  gap:28px;
   align-items:center;
 }
 
-.nav-links a{
-  color:#ddd;
-  font-size:13px;
+nav a{
+  color:#bbb;
+  font-size:12px;
   transition:.25s;
 }
 
-.nav-links a:hover{
-  color:var(--gold2);
-}
+nav a:hover{color:var(--gold2)}
 
-.nav-actions{
+.actions{
   display:flex;
-  align-items:center;
   gap:10px;
 }
 
-.icon-btn{
-  width:42px;
-  height:42px;
+.iconBtn{
+  width:40px;
+  height:40px;
   border:1px solid var(--line);
+  background:#0b0b0c;
+  color:#ddd;
   border-radius:50%;
-  background:#101012;
-  color:#fff;
   display:grid;
   place-items:center;
-  font-size:17px;
   position:relative;
 }
 
-.cart-count{
+.cartCount{
   position:absolute;
-  top:-5px;
-  right:-4px;
-  min-width:19px;
-  height:19px;
-  padding:0 5px;
+  right:-3px;
+  top:-3px;
+  min-width:17px;
+  height:17px;
+  padding:0 4px;
+  border-radius:20px;
+  background:var(--gold);
+  color:#080808;
+  font-size:9px;
+  font-weight:900;
   display:grid;
   place-items:center;
-  background:var(--gold);
-  color:#000;
-  border-radius:20px;
-  font-size:10px;
-  font-weight:bold;
 }
-
-/* HERO */
 
 .hero{
-  max-width:1250px;
-  min-height:650px;
-  margin:auto;
-  padding:70px 25px;
+  min-height:680px;
+  padding:80px 7%;
   display:grid;
-  grid-template-columns:1.05fr .95fr;
+  grid-template-columns:1fr 1fr;
   align-items:center;
-  gap:35px;
+  gap:40px;
+  position:relative;
+  overflow:hidden;
 }
 
-.hero-content{
-  position:relative;
+.hero:before{
+  content:"";
+  position:absolute;
+  width:500px;
+  height:500px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(150,90,0,.15),transparent 65%);
+  right:5%;
+  top:80px;
+  pointer-events:none;
 }
+
+.heroContent{position:relative;z-index:2}
 
 .eyebrow{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:8px 13px;
+  display:inline-block;
   border:1px solid var(--line);
   border-radius:30px;
+  padding:9px 15px;
   color:var(--gold2);
-  font-size:10px;
+  font-size:9px;
   letter-spacing:2px;
-  margin-bottom:20px;
-  background:rgba(217,164,65,.04);
+  margin-bottom:25px;
 }
 
 .hero h1{
   font-family:Georgia,serif;
-  font-size:clamp(45px,7vw,82px);
-  line-height:.95;
-  font-weight:500;
-  letter-spacing:-3px;
+  font-size:clamp(50px,7vw,92px);
+  line-height:.94;
+  font-weight:400;
+  max-width:650px;
 }
 
-.hero h1 span{
-  color:var(--gold2);
-}
+.hero h1 span{color:var(--gold2)}
 
 .hero p{
-  max-width:570px;
-  margin:25px 0;
   color:#aaa;
   line-height:1.8;
-  font-size:15px;
+  max-width:570px;
+  margin:28px 0;
+  font-size:14px;
 }
 
-.hero-buttons{
+.heroButtons{
   display:flex;
   gap:12px;
   flex-wrap:wrap;
 }
 
 .btn{
-  border:0;
-  padding:14px 22px;
+  border:1px solid var(--gold);
+  padding:14px 21px;
   border-radius:5px;
-  font-weight:bold;
-  font-size:13px;
+  background:transparent;
+  color:white;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.5px;
   transition:.25s;
 }
 
-.btn-gold{
-  background:linear-gradient(135deg,#9b6a18,#f2c45e,#9c6b1d);
-  color:#080808;
-  box-shadow:0 10px 30px rgba(217,164,65,.18);
-}
-
-.btn-gold:hover{
+.btn:hover{
   transform:translateY(-2px);
-  box-shadow:0 15px 35px rgba(217,164,65,.28);
+  box-shadow:0 10px 30px rgba(217,164,65,.2);
 }
 
-.btn-outline{
-  background:transparent;
-  border:1px solid var(--line);
-  color:#fff;
+.btnGold{
+  background:linear-gradient(135deg,#b77912,#ffe29a,#c78b20);
+  color:#080808;
+  border-color:#e8bd58;
 }
 
-.btn-outline:hover{
-  border-color:var(--gold);
-  color:var(--gold2);
-}
-
-/* HERO ART */
-
-.hero-art{
-  min-height:490px;
+.heroArt{
+  min-height:450px;
   display:grid;
   place-items:center;
   position:relative;
 }
 
 .orbit{
-  width:min(440px,82vw);
-  height:min(440px,82vw);
-  border:1px solid rgba(217,164,65,.3);
+  width:min(430px,80vw);
+  aspect-ratio:1;
+  border:1px solid rgba(217,164,65,.25);
   border-radius:50%;
   position:relative;
-  animation:rotate 25s linear infinite;
+  display:grid;
+  place-items:center;
+  animation:float 7s ease-in-out infinite;
 }
 
 .orbit:before,
 .orbit:after{
   content:"";
   position:absolute;
+  border:1px solid rgba(217,164,65,.18);
   border-radius:50%;
-  background:var(--gold2);
-  box-shadow:0 0 20px var(--gold);
 }
 
-.orbit:before{
-  width:7px;
-  height:7px;
-  top:15%;
-  right:7%;
-}
+.orbit:before{inset:45px}
+.orbit:after{inset:95px}
 
-.orbit:after{
-  width:5px;
-  height:5px;
-  bottom:12%;
-  left:5%;
-}
-
-.hero-logo{
-  position:absolute;
-  inset:18%;
+.logoHero{
+  width:220px;
+  height:220px;
   border-radius:50%;
+  border:1px solid rgba(217,164,65,.35);
+  background:
+    radial-gradient(circle at 35% 30%,rgba(255,226,154,.08),transparent 35%),
+    #080808;
   display:grid;
   place-items:center;
-  background:
-    radial-gradient(circle at 40% 30%,rgba(255,216,123,.12),transparent 40%),
-    radial-gradient(circle,#19130a,#050505 65%);
-  border:1px solid rgba(217,164,65,.45);
-  box-shadow:
-    0 0 80px rgba(217,164,65,.12),
-    inset 0 0 50px rgba(217,164,65,.08);
-  animation:breathe 4s ease-in-out infinite;
+  box-shadow:0 0 70px rgba(217,164,65,.08);
+  z-index:2;
 }
 
-.hero-hz{
-  text-align:center;
-}
+.logoHeroInner{text-align:center}
 
-.hero-hz .hz{
+.logoHeroInner b{
   font-family:Georgia,serif;
-  font-size:100px;
   color:var(--gold2);
-  line-height:.8;
-  letter-spacing:-15px;
+  font-size:65px;
+  line-height:1;
 }
 
-.hero-hz .brand{
-  margin-top:20px;
-  font-family:Georgia,serif;
-  font-size:26px;
-  letter-spacing:8px;
-  color:#fff;
-}
-
-.hero-hz small{
-  color:var(--gold);
+.logoHeroInner div{
+  color:#d8bd78;
+  font-size:8px;
   letter-spacing:3px;
-  font-size:9px;
+  margin-top:10px;
 }
 
-/* SECTIONS */
+.spark{
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--gold2);
+  box-shadow:0 0 12px var(--gold2);
+  position:absolute;
+}
+
+.s1{top:15%;right:10%}
+.s2{bottom:14%;left:8%}
+.s3{top:48%;left:3%}
+
+@keyframes float{
+  0%,100%{transform:rotate(-2deg) translateY(0)}
+  50%{transform:rotate(2deg) translateY(-12px)}
+}
 
 section{
-  max-width:1250px;
-  margin:auto;
-  padding:75px 25px;
+  padding:85px 7%;
 }
 
-.section-head{
+.sectionHead{
   display:flex;
-  align-items:end;
   justify-content:space-between;
-  gap:20px;
+  align-items:end;
+  gap:30px;
   margin-bottom:30px;
 }
 
 .kicker{
   color:var(--gold);
-  font-size:10px;
   letter-spacing:3px;
-  margin-bottom:9px;
+  font-size:9px;
+  font-weight:bold;
+  margin-bottom:8px;
 }
 
-.section-head h2{
+.sectionHead h2{
   font-family:Georgia,serif;
   font-size:38px;
-  font-weight:500;
+  font-weight:400;
 }
 
-.section-head p{
+.sectionHead p{
   color:#888;
-  max-width:400px;
-  font-size:13px;
-  line-height:1.7;
+  max-width:390px;
+  line-height:1.6;
+  font-size:12px;
 }
 
-/* CATEGORIES */
-
-.categories{
+.collections{
   display:grid;
   grid-template-columns:repeat(5,1fr);
-  gap:10px;
+  gap:12px;
 }
 
-.category{
-  min-height:120px;
+.collection{
+  min-height:135px;
+  padding:22px 16px;
   border:1px solid var(--line);
-  background:linear-gradient(145deg,#111,#080808);
+  background:linear-gradient(145deg,#111113,#090909);
   border-radius:10px;
-  padding:20px;
-  display:flex;
-  flex-direction:column;
-  justify-content:end;
   transition:.3s;
+  cursor:pointer;
   position:relative;
   overflow:hidden;
 }
 
-.category:before{
+.collection:before{
   content:"";
   position:absolute;
-  width:100px;
-  height:100px;
-  right:-35px;
-  top:-35px;
+  width:80px;
+  height:80px;
   border-radius:50%;
-  background:rgba(217,164,65,.08);
+  background:rgba(217,164,65,.07);
+  right:-30px;
+  top:-30px;
 }
 
-.category:hover{
+.collection:hover{
   transform:translateY(-5px);
-  border-color:rgba(217,164,65,.55);
+  border-color:rgba(255,226,154,.5);
 }
 
-.category .emoji{
-  font-size:30px;
-  margin-bottom:12px;
+.collectionIcon{
+  font-size:26px;
+  margin-bottom:14px;
 }
 
-.category strong{
-  font-size:13px;
+.collection strong{
+  display:block;
+  font-size:12px;
+  margin-bottom:6px;
 }
 
-.category small{
+.collection span{
   color:#777;
-  margin-top:4px;
+  font-size:10px;
 }
 
-/* FILTER */
-
-.shop-tools{
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  margin-bottom:25px;
-  flex-wrap:wrap;
+.productsSection{
+  background:
+    radial-gradient(circle at 50% 0%,rgba(140,80,0,.09),transparent 35%);
 }
 
 .filters{
   display:flex;
-  gap:7px;
+  gap:9px;
   flex-wrap:wrap;
+  margin-bottom:25px;
 }
 
 .filter{
-  padding:9px 13px;
-  border:1px solid var(--line);
-  background:#0c0c0e;
-  color:#aaa;
-  border-radius:20px;
-  font-size:11px;
+  border:1px solid #29292d;
+  background:#0d0d0f;
+  color:#999;
+  border-radius:30px;
+  padding:9px 15px;
+  font-size:10px;
+  transition:.2s;
 }
 
 .filter.active,
 .filter:hover{
-  color:#000;
+  color:#090909;
   background:var(--gold2);
   border-color:var(--gold2);
 }
 
-.search{
-  min-width:220px;
-  padding:11px 15px;
+.searchBox{
+  margin-left:auto;
+  width:230px;
   background:#0c0c0e;
-  border:1px solid var(--line);
-  color:#fff;
-  border-radius:5px;
+  border:1px solid #29292d;
+  border-radius:6px;
+  color:white;
+  padding:11px 13px;
   outline:none;
 }
 
-.search:focus{
-  border-color:var(--gold);
-}
+.searchBox:focus{border-color:var(--gold)}
 
-/* PRODUCTS */
-
-.products{
+.productGrid{
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:18px;
 }
 
 .product{
-  background:linear-gradient(145deg,#151517,#09090a);
-  border:1px solid rgba(255,255,255,.07);
+  background:linear-gradient(145deg,#151517,#0c0c0e);
+  border:1px solid var(--line);
   border-radius:12px;
   overflow:hidden;
-  transition:.35s;
-  transform-style:preserve-3d;
+  transition:.3s;
+  position:relative;
 }
 
 .product:hover{
-  transform:translateY(-7px) rotateX(2deg) rotateY(-2deg);
-  border-color:rgba(217,164,65,.4);
+  transform:translateY(-6px);
+  border-color:rgba(255,226,154,.45);
   box-shadow:var(--shadow);
 }
 
-.product-visual{
-  height:245px;
-  position:relative;
+.productImage{
+  height:260px;
+  background:#111;
   overflow:hidden;
-  background:
-    radial-gradient(circle at 50% 45%,rgba(49,160,220,.18),transparent 25%),
-    radial-gradient(circle at 30% 20%,rgba(217,164,65,.08),transparent 30%),
-    #0a0a0c;
-  display:grid;
-  place-items:center;
-}
-
-.product-visual:after{
-  content:"";
-  position:absolute;
-  inset:15px;
-  border:1px solid rgba(255,255,255,.05);
-  border-radius:8px;
-}
-
-.resin-object{
-  width:145px;
-  height:145px;
   position:relative;
-  border-radius:35%;
-  transform:rotate(-8deg);
-  background:
-    radial-gradient(circle at 30% 25%,#fff 0 2%,transparent 3%),
-    radial-gradient(circle at 70% 60%,#ffe08c 0 2%,transparent 3%),
-    linear-gradient(135deg,#34c8f2,#4a40b8 48%,#f04b9c);
-  border:2px solid rgba(255,255,255,.55);
-  box-shadow:
-    inset 10px 10px 25px rgba(255,255,255,.18),
-    inset -18px -18px 35px rgba(0,0,0,.35),
-    0 25px 35px rgba(0,0,0,.5),
-    0 0 25px rgba(67,180,255,.18);
-  transition:.4s;
 }
 
-.product:hover .resin-object{
-  transform:rotate(-5deg) scale(1.06) translateZ(20px);
+.productImage img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:.5s;
 }
 
-.resin-object.flower{
-  border-radius:50%;
-}
-
-.resin-object.heart{
-  transform:rotate(0);
-  border-radius:45% 45% 45% 10%;
-}
-
-.resin-object.drop{
-  width:115px;
-  height:155px;
-  border-radius:60% 60% 60% 15%;
-  transform:rotate(45deg);
-}
-
-.resin-object.animal{
-  border-radius:50%;
-  background:
-    radial-gradient(circle at 30% 35%,#fff 0 2%,transparent 3%),
-    radial-gradient(circle at 67% 35%,#fff 0 2%,transparent 3%),
-    linear-gradient(145deg,#181818,#4a3420);
-}
-
-.animal-ear{
-  position:absolute;
-  width:35px;
-  height:35px;
-  background:#201810;
-  border:2px solid #d9a441;
-  border-radius:50% 50% 10% 50%;
-  top:-17px;
-}
-
-.animal-ear.left{
-  left:15px;
-  transform:rotate(-20deg);
-}
-
-.animal-ear.right{
-  right:15px;
-  transform:rotate(20deg);
+.product:hover .productImage img{
+  transform:scale(1.06);
 }
 
 .badge{
   position:absolute;
   left:12px;
   top:12px;
-  padding:6px 8px;
-  background:#000;
-  border:1px solid var(--gold);
+  background:rgba(5,5,5,.8);
   color:var(--gold2);
-  border-radius:4px;
+  border:1px solid var(--line);
+  padding:6px 9px;
+  border-radius:20px;
   font-size:8px;
   letter-spacing:1px;
-  z-index:3;
+  z-index:2;
 }
 
-.product-info{
-  padding:17px;
+.productInfo{padding:17px}
+
+.productInfo small{
+  color:var(--gold);
+  font-size:8px;
+  letter-spacing:1.5px;
 }
 
-.product-info h3{
+.productInfo h3{
   font-family:Georgia,serif;
-  font-size:18px;
-  font-weight:500;
+  font-weight:400;
+  font-size:20px;
+  margin:7px 0;
 }
 
-.product-info p{
+.productInfo p{
   color:#777;
-  font-size:11px;
-  margin:7px 0 12px;
+  font-size:10px;
   line-height:1.5;
+  min-height:31px;
 }
 
-.price-row{
+.priceRow{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:10px;
+  margin-top:15px;
 }
 
 .price{
   color:var(--gold2);
   font-size:17px;
-  font-weight:bold;
+  font-weight:800;
 }
 
-.add{
+.addBtn{
   border:1px solid var(--gold);
-  background:transparent;
+  background:#121212;
   color:var(--gold2);
-  padding:8px 11px;
-  border-radius:5px;
-  font-size:10px;
-  font-weight:bold;
-  transition:.25s;
+  border-radius:6px;
+  padding:9px 11px;
+  font-size:9px;
+  font-weight:800;
 }
 
-.add:hover{
-  background:var(--gold);
-  color:#000;
+.addBtn:hover{
+  background:var(--gold2);
+  color:#050505;
 }
 
-/* CART DRAWER */
-
-.cart-overlay{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.65);
-  z-index:1999;
-  display:none;
+.about{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
 }
 
-.cart-overlay.show{
+.aboutVisual{
+  min-height:420px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:
+    linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1577083288073-40892c0860a4?auto=format&fit=crop&w=1000&q=85") center/cover;
+  position:relative;
+  overflow:hidden;
+}
+
+.aboutVisual:after{
+  content:"HANDCRAFTED • HEMZO • RESIN ART";
+  position:absolute;
+  left:25px;
+  bottom:22px;
+  color:var(--gold2);
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+.aboutText h2{
+  font-family:Georgia,serif;
+  font-size:45px;
+  font-weight:400;
+  line-height:1;
+  margin-bottom:20px;
+}
+
+.aboutText h2 span{color:var(--gold2)}
+
+.aboutText p{
+  color:#999;
+  line-height:1.8;
+  font-size:13px;
+  margin-bottom:16px;
+}
+
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:25px;
+}
+
+.feature{
+  border:1px solid var(--line);
+  padding:18px;
+  border-radius:10px;
+  background:#0d0d0f;
+}
+
+.feature b{
+  display:block;
+  font-size:11px;
+  margin-bottom:6px;
+}
+
+.feature span{
+  color:#777;
+  font-size:9px;
+  line-height:1.5;
+}
+
+.footer{
+  padding:60px 7% 30px;
+  border-top:1px solid var(--line);
+  background:#070707;
+}
+
+.footerGrid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:40px;
+  margin-bottom:50px;
+}
+
+.footer h3{
+  font-family:Georgia,serif;
+  color:var(--gold2);
+  font-weight:400;
+  margin-bottom:15px;
+}
+
+.footer p,.footer a{
+  color:#777;
+  font-size:11px;
+  line-height:2;
   display:block;
 }
 
-.cart{
+.footer a:hover{color:var(--gold2)}
+
+.copyright{
+  border-top:1px solid #191919;
+  padding-top:20px;
+  color:#555;
+  font-size:9px;
+  text-align:center;
+}
+
+.overlay{
   position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  backdrop-filter:blur(8px);
+  z-index:1500;
+  display:none;
+}
+
+.overlay.show{display:block}
+
+.cartDrawer{
+  position:fixed;
+  z-index:1600;
   right:0;
   top:0;
-  height:100vh;
   width:min(420px,92vw);
+  height:100vh;
   background:#0b0b0d;
   border-left:1px solid var(--line);
-  z-index:2000;
-  transform:translateX(100%);
+  transform:translateX(105%);
   transition:.35s;
   display:flex;
   flex-direction:column;
 }
 
-.cart.open{
-  transform:translateX(0);
-}
+.cartDrawer.show{transform:translateX(0)}
 
-.cart-head{
+.cartHead{
   padding:22px;
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   border-bottom:1px solid var(--line);
 }
 
-.cart-head h3{
+.cartHead h2{
   font-family:Georgia,serif;
-  font-size:24px;
+  font-weight:400;
 }
 
-.close{
-  background:none;
-  border:0;
-  color:#fff;
-  font-size:25px;
+.closeBtn{
+  width:35px;
+  height:35px;
+  border:1px solid #333;
+  border-radius:50%;
+  background:#111;
+  color:#ddd;
 }
 
-.cart-items{
+.cartItems{
   flex:1;
   overflow:auto;
   padding:18px;
 }
 
-.cart-item{
+.empty{
+  color:#666;
+  text-align:center;
+  padding:70px 20px;
+  font-size:12px;
+}
+
+.cartItem{
   display:grid;
-  grid-template-columns:60px 1fr auto;
+  grid-template-columns:65px 1fr auto;
   gap:12px;
   align-items:center;
   padding:12px 0;
-  border-bottom:1px solid rgba(255,255,255,.06);
+  border-bottom:1px solid #1d1d1f;
 }
 
-.cart-thumb{
-  width:60px;
-  height:60px;
+.cartItem img{
+  width:65px;
+  height:65px;
+  object-fit:cover;
   border-radius:8px;
-  background:linear-gradient(135deg,#1599ce,#593aa8,#d94187);
-  border:1px solid rgba(255,255,255,.15);
 }
 
-.cart-item strong{
-  font-size:12px;
+.cartItem h4{
+  font-family:Georgia,serif;
+  font-weight:400;
+  font-size:14px;
 }
 
-.cart-item small{
-  display:block;
-  color:#888;
+.cartItem small{
+  color:#777;
+  font-size:9px;
+}
+
+.qty{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin-top:7px;
+}
+
+.qty button{
+  width:22px;
+  height:22px;
+  border:1px solid #333;
+  background:#111;
+  color:#ddd;
+  border-radius:4px;
+}
+
+.qty span{font-size:10px}
+
+.remove{
+  border:0;
+  background:none;
+  color:#777;
+  font-size:9px;
   margin-top:5px;
 }
 
-.remove{
-  background:none;
-  border:0;
-  color:#777;
-  font-size:12px;
-}
-
-.cart-bottom{
-  padding:20px;
+.cartBottom{
   border-top:1px solid var(--line);
+  padding:20px;
 }
 
 .total{
@@ -763,29 +783,16 @@ section{
   color:#aaa;
 }
 
-.total strong{
-  color:var(--gold2);
-  font-size:20px;
-}
+.total strong{color:var(--gold2);font-size:20px}
 
-/* LIFE ANIMATION */
-
-.life-pulse{
-  animation:lifePulse .7s ease;
-}
-
-@keyframes lifePulse{
-  0%{
-    box-shadow:0 0 0 0 rgba(217,164,65,.8);
-  }
-  50%{
-    box-shadow:
-      0 0 0 14px rgba(217,164,65,.08),
-      0 0 35px rgba(217,164,65,.6);
-  }
-  100%{
-    box-shadow:0 0 0 0 rgba(217,164,65,0);
-  }
+.checkout{
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:6px;
+  background:linear-gradient(135deg,#b77912,#ffe29a,#c78b20);
+  color:#080808;
+  font-weight:900;
 }
 
 .toast{
@@ -795,14 +802,14 @@ section{
   transform:translate(-50%,30px);
   opacity:0;
   z-index:3000;
-  padding:13px 18px;
   background:#111;
   border:1px solid var(--gold);
   color:var(--gold2);
-  border-radius:6px;
-  font-size:12px;
-  pointer-events:none;
+  padding:12px 18px;
+  border-radius:30px;
+  font-size:11px;
   transition:.3s;
+  pointer-events:none;
 }
 
 .toast.show{
@@ -810,300 +817,127 @@ section{
   transform:translate(-50%,0);
 }
 
-/* FOOTER */
-
-footer{
-  border-top:1px solid var(--line);
-  padding:60px 25px 30px;
-  background:#030303;
+.lifeBurst{
+  position:fixed;
+  z-index:2900;
+  left:50%;
+  top:50%;
+  pointer-events:none;
 }
 
-.footer-inner{
-  max-width:1250px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:1.4fr 1fr 1fr 1fr;
-  gap:35px;
+.lifeParticle{
+  position:absolute;
+  font-size:20px;
+  animation:life 900ms ease-out forwards;
 }
 
-.footer-brand h2{
-  font-family:Georgia,serif;
-  color:var(--gold2);
-  letter-spacing:5px;
+@keyframes life{
+  0%{
+    transform:translate(0,0) scale(.4);
+    opacity:1;
+  }
+  100%{
+    transform:translate(var(--x),var(--y)) scale(1.2);
+    opacity:0;
+  }
 }
 
-.footer-brand p{
-  color:#777;
-  font-size:12px;
-  line-height:1.7;
-  margin-top:12px;
-  max-width:320px;
-}
-
-footer h4{
-  color:#fff;
-  margin-bottom:14px;
-  font-size:12px;
-  letter-spacing:1px;
-}
-
-footer a{
-  display:block;
-  color:#777;
-  font-size:11px;
-  margin:9px 0;
-}
-
-footer a:hover{
-  color:var(--gold2);
-}
-
-.copyright{
-  max-width:1250px;
-  margin:45px auto 0;
-  padding-top:20px;
-  border-top:1px solid rgba(255,255,255,.06);
-  color:#555;
-  text-align:center;
-  font-size:10px;
-  letter-spacing:1px;
-}
-
-/* MOBILE */
-
-.mobile-menu{
+.mobileMenu{
   display:none;
 }
 
+.noResults{
+  grid-column:1/-1;
+  padding:60px;
+  text-align:center;
+  color:#666;
+  border:1px dashed #29292d;
+  border-radius:10px;
+}
+
 @media(max-width:1000px){
-
-  .nav-links{
-    display:none;
-  }
-
-  .hero{
-    grid-template-columns:1fr;
-    text-align:center;
-    padding-top:55px;
-  }
-
-  .hero p{
-    margin-left:auto;
-    margin-right:auto;
-  }
-
-  .hero-buttons{
-    justify-content:center;
-  }
-
-  .hero-art{
-    min-height:400px;
-  }
-
-  .categories{
-    grid-template-columns:repeat(3,1fr);
-  }
-
-  .products{
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .footer-inner{
-    grid-template-columns:repeat(2,1fr);
-  }
+  nav{display:none}
+  .collections{grid-template-columns:repeat(3,1fr)}
+  .productGrid{grid-template-columns:repeat(2,1fr)}
+  .hero{grid-template-columns:1fr}
+  .heroArt{order:-1;min-height:360px}
+  .about{grid-template-columns:1fr}
+  .footerGrid{grid-template-columns:1fr 1fr}
 }
 
 @media(max-width:600px){
-
-  .nav{
-    padding:10px 14px;
-  }
-
-  .logo-mark{
-    width:40px;
-    height:40px;
-  }
-
-  .logo-text strong{
-    font-size:19px;
-  }
-
-  .logo-text small{
-    font-size:6px;
-  }
-
+  header{height:62px;padding:0 18px}
+  .brandText strong{font-size:16px}
+  .brandText span{font-size:6px}
+  .logoMark{width:36px;height:36px;font-size:15px}
+  .actions{gap:5px}
+  .iconBtn{width:35px;height:35px}
   .hero{
+    padding:55px 20px 70px;
     min-height:auto;
-    padding:50px 18px 40px;
   }
-
-  .hero h1{
-    font-size:48px;
-  }
-
-  .hero-art{
-    min-height:330px;
-  }
-
-  .orbit{
-    width:300px;
-    height:300px;
-  }
-
-  .hero-logo{
-    inset:15%;
-  }
-
-  .hero-hz .hz{
-    font-size:70px;
-  }
-
-  .hero-hz .brand{
-    font-size:20px;
-  }
-
-  section{
-    padding:55px 15px;
-  }
-
-  .section-head{
-    display:block;
-  }
-
-  .section-head h2{
-    font-size:30px;
-  }
-
-  .section-head p{
-    margin-top:10px;
-  }
-
-  .categories{
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .products{
-    grid-template-columns:1fr 1fr;
-    gap:10px;
-  }
-
-  .product-visual{
-    height:190px;
-  }
-
-  .resin-object{
-    width:105px;
-    height:105px;
-  }
-
-  .resin-object.drop{
-    width:85px;
-    height:120px;
-  }
-
-  .product-info{
-    padding:12px;
-  }
-
-  .product-info h3{
-    font-size:15px;
-  }
-
-  .product-info p{
-    font-size:9px;
-  }
-
-  .price-row{
-    display:block;
-  }
-
-  .price{
-    display:block;
-    margin-bottom:8px;
-  }
-
-  .add{
-    width:100%;
-  }
-
-  .search{
-    width:100%;
-  }
-
-  .footer-inner{
-    grid-template-columns:1fr 1fr;
-  }
-}
-
-@keyframes rotate{
-  to{
-    transform:rotate(360deg);
-  }
-}
-
-@keyframes breathe{
-  0%,100%{
-    transform:scale(1);
-  }
-  50%{
-    transform:scale(1.025);
-  }
+  .hero h1{font-size:54px}
+  .hero p{font-size:12px}
+  .heroArt{min-height:320px}
+  .orbit{width:300px}
+  .logoHero{width:160px;height:160px}
+  .logoHeroInner b{font-size:48px}
+  section{padding:60px 20px}
+  .sectionHead{display:block}
+  .sectionHead p{margin-top:15px}
+  .sectionHead h2{font-size:32px}
+  .collections{grid-template-columns:repeat(2,1fr)}
+  .collection{min-height:120px}
+  .productGrid{grid-template-columns:1fr 1fr;gap:10px}
+  .productImage{height:190px}
+  .productInfo{padding:12px}
+  .productInfo h3{font-size:16px}
+  .price{font-size:14px}
+  .addBtn{padding:8px}
+  .searchBox{width:100%;margin:5px 0 0}
+  .filters{margin-bottom:10px}
+  .aboutVisual{min-height:300px}
+  .features{grid-template-columns:1fr}
+  .footerGrid{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
 
-<div class="topbar">
-  HANDCRAFTED • PREMIUM RESIN ART • MADE WITH PASSION
-</div>
+<div class="topbar">HANDCRAFTED • PREMIUM RESIN ART • MADE WITH PASSION</div>
 
 <header>
-  <nav class="nav">
-
-    <a href="#" class="logo">
-      <div class="logo-mark">
-        <span>HZ</span>
-      </div>
-
-      <div class="logo-text">
-        <strong>HEMZO</strong>
-        <small>RESIN ART & CRAFTS</small>
-      </div>
-    </a>
-
-    <div class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#shop">Shop</a>
-      <a href="#categories">Collections</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+  <a class="brand" href="#home">
+    <div class="logoMark">HZ</div>
+    <div class="brandText">
+      <strong>HEMZO</strong>
+      <span>RESIN ART & CRAFTS</span>
     </div>
+  </a>
 
-    <div class="nav-actions">
-      <button class="icon-btn" onclick="focusSearch()">⌕</button>
-
-      <button class="icon-btn" onclick="openCart()">
-        🛒
-        <span class="cart-count" id="cartCount">0</span>
-      </button>
-    </div>
-
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#collections">Shop</a>
+    <a href="#products">Collections</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
   </nav>
-</header>
 
+  <div class="actions">
+    <button class="iconBtn" id="searchTop" aria-label="Search">⌕</button>
+    <button class="iconBtn" id="cartTop" aria-label="Cart">
+      🛒
+      <span class="cartCount" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
 
 <main>
 
-<!-- HERO -->
-
 <section class="hero" id="home">
-
-  <div class="hero-content">
-
-    <div class="eyebrow">
-      ✦ HEMZO SIGNATURE COLLECTION
-    </div>
+  <div class="heroContent">
+    <div class="eyebrow">✦ HEMZO SIGNATURE COLLECTION</div>
 
     <h1>
       Art that<br>
@@ -1116,150 +950,155 @@ footer a:hover{
       handmade art — designed to make every piece feel alive.
     </p>
 
-    <div class="hero-buttons">
-      <a href="#shop" class="btn btn-gold">EXPLORE COLLECTION</a>
-      <a href="#categories" class="btn btn-outline">VIEW CATEGORIES</a>
+    <div class="heroButtons">
+      <button class="btn btnGold" id="exploreBtn">EXPLORE COLLECTION</button>
+      <button class="btn" id="categoryBtn">VIEW CATEGORIES</button>
     </div>
-
   </div>
 
-
-  <div class="hero-art">
-
+  <div class="heroArt">
     <div class="orbit">
+      <div class="spark s1"></div>
+      <div class="spark s2"></div>
+      <div class="spark s3"></div>
 
-      <div class="hero-logo">
-
-        <div class="hero-hz">
-
-          <div class="hz">HZ</div>
-
-          <div class="brand">HEMZO</div>
-
-          <small>RESIN ART & CRAFTS</small>
-
+      <div class="logoHero">
+        <div class="logoHeroInner">
+          <b>HZ</b>
+          <div>HEMZO</div>
+          <div>RESIN ART • CRAFTS</div>
         </div>
-
       </div>
-
     </div>
-
   </div>
-
 </section>
 
-
-<!-- CATEGORIES -->
-
-<section id="categories">
-
-  <div class="section-head">
-
+<section id="collections">
+  <div class="sectionHead">
     <div>
       <div class="kicker">DISCOVER</div>
       <h2>Our Collections</h2>
     </div>
-
     <p>
       Every collection is created to bring a different
       emotion, story and personality into your hands.
     </p>
-
   </div>
 
+  <div class="collections">
 
-  <div class="categories">
-
-    <a class="category" href="#shop" onclick="filterProducts('Pendant')">
-      <div class="emoji">🌸</div>
+    <div class="collection" data-category="Pendants">
+      <div class="collectionIcon">🌸</div>
       <strong>Flower Pendants</strong>
-      <small>20+ designs</small>
-    </a>
+      <span>Hand-preserved beauty</span>
+    </div>
 
-    <a class="category" href="#shop" onclick="filterProducts('Animal')">
-      <div class="emoji">🐺</div>
+    <div class="collection" data-category="Animals">
+      <div class="collectionIcon">🐺</div>
       <strong>Resin Animals</strong>
-      <small>Signature art</small>
-    </a>
+      <span>Signature art</span>
+    </div>
 
-    <a class="category" href="#shop" onclick="filterProducts('Earrings')">
-      <div class="emoji">💎</div>
+    <div class="collection" data-category="Earrings">
+      <div class="collectionIcon">💎</div>
       <strong>Earrings</strong>
-      <small>Elegant handmade</small>
-    </a>
+      <span>Elegant handmade</span>
+    </div>
 
-    <a class="category" href="#shop" onclick="filterProducts('Keychain')">
-      <div class="emoji">🔑</div>
+    <div class="collection" data-category="Keychains">
+      <div class="collectionIcon">🔑</div>
       <strong>Keychains</strong>
-      <small>Personalized</small>
-    </a>
+      <span>Personalized</span>
+    </div>
 
-    <a class="category" href="#shop" onclick="filterProducts('Home')">
-      <div class="emoji">🏠</div>
+    <div class="collection" data-category="Home">
+      <div class="collectionIcon">🏠</div>
       <strong>Home Décor</strong>
-      <small>Timeless creations</small>
-    </a>
+      <span>Timeless creations</span>
+    </div>
+
+  </div>
+</section>
+
+<section class="productsSection" id="products">
+
+  <div class="sectionHead">
+    <div>
+      <div class="kicker">THE COLLECTION</div>
+      <h2>Featured Creations</h2>
+    </div>
+    <p>Select a piece, feel the design and add your favourite creation to your collection.</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" data-filter="All">All</button>
+    <button class="filter" data-filter="Pendants">Pendants</button>
+    <button class="filter" data-filter="Animals">Animals</button>
+    <button class="filter" data-filter="Earrings">Earrings</button>
+    <button class="filter" data-filter="Keychains">Keychains</button>
+    <button class="filter" data-filter="Home">Home</button>
+
+    <input
+      class="searchBox"
+      id="searchInput"
+      type="search"
+      placeholder="Search creations..."
+      aria-label="Search creations"
+    >
+  </div>
+
+  <div class="productGrid" id="productGrid"></div>
+
+</section>
+
+<section id="about">
+
+  <div class="about">
+
+    <div class="aboutVisual"></div>
+
+    <div class="aboutText">
+      <div class="kicker">THE HEMZO STORY</div>
+
+      <h2>
+        Small pieces.<br>
+        <span>Big emotions.</span>
+      </h2>
+
+      <p>
+        HEMZO is built around one simple idea:
+        handmade art should feel personal.
+      </p>
+
+      <p>
+        Every resin creation is designed with attention
+        to detail, texture, colour and character — turning
+        ordinary moments into something worth keeping.
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          <b>✦ HANDCRAFTED</b>
+          <span>Made with patience and attention to detail.</span>
+        </div>
+
+        <div class="feature">
+          <b>✦ UNIQUE</b>
+          <span>Every piece carries its own character.</span>
+        </div>
+
+        <div class="feature">
+          <b>✦ PERSONAL</b>
+          <span>Custom creations made for meaningful moments.</span>
+        </div>
+      </div>
+    </div>
 
   </div>
 
 </section>
 
-
-<!-- SHOP -->
-
-<section id="shop">
-
-  <div class="section-head">
-
+<section id="contact">
+  <div class="sectionHead">
     <div>
-      <div class="kicker">THE COLLECTION</div>
-      <h2>Featured Creations</h2>
-    </div>
-
-    <p>
-      Select a piece, feel the design and add your favourite
-      creation to your collection.
-    </p>
-
-  </div>
-
-
-  <div class="shop-tools">
-
-    <div class="filters">
-
-      <button class="filter active" onclick="filterProducts('All',this)">
-        All
-      </button>
-
-      <button class="filter" onclick="filterProducts('Pendant',this)">
-        Pendants
-      </button>
-
-      <button class="filter" onclick="filterProducts('Animal',this)">
-        Animals
-      </button>
-
-      <button class="filter" onclick="filterProducts('Earrings',this)">
-        Earrings
-      </button>
-
-      <button class="filter" onclick="filterProducts('Keychain',this)">
-        Keychains
-      </button>
-
-      <button class="filter" onclick="filterProducts('Home',this)">
-        Home
-      </button>
-
-    </div>
-
-    <input
-      class="search"
-      id="search"
-      placeholder="Search creations..."
-      oninput="searchProducts()"
-    >
-
-  </div>
-  
+      <div
