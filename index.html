@@ -2,67 +2,84 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050505">
-<meta name="description" content="HEMZO Resin Art & Crafts — premium handmade resin art, flower pendants, resin animals, earrings, keychains and home décor.">
+<meta name="description" content="HEMZO Resin Art & Crafts — premium handmade resin art, pendants, earrings, animals, keychains and gifts.">
 <title>HEMZO | Resin Art & Crafts</title>
 
 <style>
 :root{
-  --bg:#050505;
-  --bg2:#0b0b0d;
-  --card:#111114;
-  --card2:#17171a;
+  --bg:#030303;
+  --panel:#0b0b0c;
+  --panel2:#111113;
   --gold:#d9a441;
   --gold2:#ffe29a;
-  --white:#fff;
-  --muted:#999;
-  --line:rgba(255,210,100,.16);
-  --shadow:0 20px 60px rgba(0,0,0,.55);
+  --cream:#fff5d5;
+  --muted:#9a9a9a;
+  --line:rgba(255,210,100,.18);
+  --shadow:0 25px 70px rgba(0,0,0,.55);
 }
 
-*{box-sizing:border-box;margin:0;padding:0}
+*{
+  box-sizing:border-box;
+}
 
-html{scroll-behavior:smooth}
+html{
+  scroll-behavior:smooth;
+}
 
 body{
+  margin:0;
   background:
-    radial-gradient(circle at 50% 0%,rgba(130,80,0,.13),transparent 30%),
-    var(--bg);
-  color:var(--white);
-  font-family:Arial,Helvetica,sans-serif;
-  overflow-x:hidden;
+  radial-gradient(circle at 50% 8%,rgba(126,77,8,.18),transparent 26%),
+  radial-gradient(circle at 80% 60%,rgba(60,20,100,.08),transparent 25%),
+  var(--bg);
+  color:#fff;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
 }
 
-button,input{font:inherit}
+button,
+input{
+  font:inherit;
+}
 
-button{cursor:pointer}
+button{
+  cursor:pointer;
+}
 
-a{text-decoration:none;color:inherit}
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+/* TOP BAR */
 
 .topbar{
   height:32px;
   display:flex;
   align-items:center;
   justify-content:center;
-  background:#080808;
   border-bottom:1px solid var(--line);
-  color:var(--gold2);
-  font-size:9px;
-  font-weight:800;
+  font-size:10px;
   letter-spacing:2px;
+  color:var(--gold2);
+  background:#050505;
+  position:relative;
+  z-index:20;
 }
 
-header{
+/* NAVIGATION */
+
+.nav{
+  height:72px;
   position:sticky;
   top:0;
-  z-index:1000;
-  height:72px;
+  z-index:30;
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  padding:0 5%;
-  background:rgba(5,5,5,.92);
+  gap:24px;
+  padding:8px 5%;
+  background:rgba(3,3,3,.88);
   backdrop-filter:blur(18px);
   border-bottom:1px solid var(--line);
 }
@@ -71,745 +88,843 @@ header{
   display:flex;
   align-items:center;
   gap:12px;
+  min-width:190px;
 }
 
-.logoMark{
+.brand img{
+  width:58px;
+  height:58px;
+  object-fit:contain;
+  border-radius:50%;
+  filter:drop-shadow(0 0 14px rgba(217,164,65,.25));
+}
+
+.brand span{
+  font-family:Georgia,serif;
+  font-size:20px;
+  letter-spacing:3px;
+  color:var(--gold2);
+}
+
+.brand small{
+  display:block;
+  font:8px Inter,sans-serif;
+  letter-spacing:2px;
+  color:#aaa;
+  margin-top:2px;
+}
+
+.navlinks{
+  display:flex;
+  gap:22px;
+  align-items:center;
+  margin-left:auto;
+}
+
+.navlinks a{
+  font-size:12px;
+  color:#ddd;
+}
+
+.navlinks a:hover{
+  color:var(--gold2);
+}
+
+.navactions{
+  display:flex;
+  gap:8px;
+}
+
+.iconbtn{
   width:42px;
   height:42px;
-  border:1px solid var(--gold);
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:var(--gold2);
-  font-family:Georgia,serif;
-  font-size:17px;
-  font-weight:bold;
-  box-shadow:0 0 25px rgba(217,164,65,.18);
-  position:relative;
-}
-
-.logoMark:after{
-  content:"";
-  position:absolute;
-  inset:4px;
-  border:1px solid rgba(255,226,154,.3);
-  border-radius:50%;
-}
-
-.brandText strong{
-  display:block;
-  font-family:Georgia,serif;
-  letter-spacing:3px;
-  font-size:19px;
-}
-
-.brandText span{
-  display:block;
-  color:#888;
-  font-size:7px;
-  letter-spacing:2px;
-  margin-top:3px;
-}
-
-nav{
-  display:flex;
-  gap:28px;
-  align-items:center;
-}
-
-nav a{
-  color:#bbb;
-  font-size:12px;
-  transition:.25s;
-}
-
-nav a:hover{color:var(--gold2)}
-
-.actions{
-  display:flex;
-  gap:10px;
-}
-
-.iconBtn{
-  width:40px;
-  height:40px;
   border:1px solid var(--line);
-  background:#0b0b0c;
-  color:#ddd;
   border-radius:50%;
-  display:grid;
-  place-items:center;
+  background:#080808;
+  color:#fff;
   position:relative;
 }
 
-.cartCount{
+.iconbtn:hover{
+  border-color:var(--gold);
+  box-shadow:0 0 18px rgba(217,164,65,.15);
+}
+
+.badge{
   position:absolute;
-  right:-3px;
-  top:-3px;
+  right:-2px;
+  top:-4px;
   min-width:17px;
   height:17px;
-  padding:0 4px;
   border-radius:20px;
   background:var(--gold);
-  color:#080808;
+  color:#050505;
   font-size:9px;
   font-weight:900;
   display:grid;
   place-items:center;
 }
 
+.menu{
+  display:none;
+}
+
+/* HERO */
+
 .hero{
   min-height:680px;
-  padding:80px 7%;
+  padding:55px 5% 80px;
   display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
+  grid-template-columns:1.02fr .98fr;
   gap:40px;
+  align-items:center;
+  max-width:1400px;
+  margin:auto;
+}
+
+.heroCopy{
   position:relative;
-  overflow:hidden;
+  z-index:2;
 }
-
-.hero:before{
-  content:"";
-  position:absolute;
-  width:500px;
-  height:500px;
-  border-radius:50%;
-  background:radial-gradient(circle,rgba(150,90,0,.15),transparent 65%);
-  right:5%;
-  top:80px;
-  pointer-events:none;
-}
-
-.heroContent{position:relative;z-index:2}
 
 .eyebrow{
-  display:inline-block;
+  display:inline-flex;
   border:1px solid var(--line);
-  border-radius:30px;
-  padding:9px 15px;
+  padding:8px 13px;
+  border-radius:99px;
   color:var(--gold2);
   font-size:9px;
   letter-spacing:2px;
-  margin-bottom:25px;
 }
 
-.hero h1{
-  font-family:Georgia,serif;
-  font-size:clamp(50px,7vw,92px);
-  line-height:.94;
+h1{
+  font:clamp(55px,7vw,100px)/.9 Georgia,serif;
   font-weight:400;
-  max-width:650px;
+  margin:24px 0;
 }
 
-.hero h1 span{color:var(--gold2)}
+h1 span{
+  color:var(--gold2);
+}
 
 .hero p{
+  max-width:600px;
   color:#aaa;
   line-height:1.8;
-  max-width:570px;
-  margin:28px 0;
   font-size:14px;
 }
 
-.heroButtons{
+.ctas{
   display:flex;
   gap:12px;
+  margin-top:28px;
   flex-wrap:wrap;
 }
 
 .btn{
   border:1px solid var(--gold);
-  padding:14px 21px;
-  border-radius:5px;
-  background:transparent;
-  color:white;
+  background:linear-gradient(135deg,#f0bc45,#9b6814);
+  color:#080808;
+  padding:14px 22px;
+  border-radius:8px;
   font-size:11px;
-  font-weight:800;
+  font-weight:900;
   letter-spacing:.5px;
-  transition:.25s;
+  box-shadow:0 12px 30px rgba(217,164,65,.15);
+}
+
+.btn.alt{
+  background:transparent;
+  color:#fff;
 }
 
 .btn:hover{
   transform:translateY(-2px);
-  box-shadow:0 10px 30px rgba(217,164,65,.2);
-}
-
-.btnGold{
-  background:linear-gradient(135deg,#b77912,#ffe29a,#c78b20);
-  color:#080808;
-  border-color:#e8bd58;
+  box-shadow:0 15px 35px rgba(217,164,65,.24);
 }
 
 .heroArt{
-  min-height:450px;
+  min-height:520px;
   display:grid;
   place-items:center;
   position:relative;
 }
 
-.orbit{
-  width:min(430px,80vw);
-  aspect-ratio:1;
-  border:1px solid rgba(217,164,65,.25);
-  border-radius:50%;
-  position:relative;
-  display:grid;
-  place-items:center;
-  animation:float 7s ease-in-out infinite;
-}
-
-.orbit:before,
-.orbit:after{
+.heroArt:before,
+.heroArt:after{
   content:"";
   position:absolute;
-  border:1px solid rgba(217,164,65,.18);
+  border:1px solid rgba(217,164,65,.25);
   border-radius:50%;
+  width:390px;
+  height:390px;
+  animation:orbit 16s linear infinite;
 }
 
-.orbit:before{inset:45px}
-.orbit:after{inset:95px}
+.heroArt:after{
+  width:285px;
+  height:285px;
+  animation-direction:reverse;
+  animation-duration:11s;
+}
 
-.logoHero{
-  width:220px;
-  height:220px;
-  border-radius:50%;
-  border:1px solid rgba(217,164,65,.35);
-  background:
-    radial-gradient(circle at 35% 30%,rgba(255,226,154,.08),transparent 35%),
-    #080808;
-  display:grid;
-  place-items:center;
-  box-shadow:0 0 70px rgba(217,164,65,.08);
+@keyframes orbit{
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+.heroLogo{
+  width:min(470px,88%);
+  aspect-ratio:1;
+  object-fit:contain;
+  position:relative;
   z-index:2;
+  filter:drop-shadow(0 0 45px rgba(217,164,65,.16));
+  animation:float 5s ease-in-out infinite;
 }
 
-.logoHeroInner{text-align:center}
-
-.logoHeroInner b{
-  font-family:Georgia,serif;
-  color:var(--gold2);
-  font-size:65px;
-  line-height:1;
-}
-
-.logoHeroInner div{
-  color:#d8bd78;
-  font-size:8px;
-  letter-spacing:3px;
-  margin-top:10px;
+@keyframes float{
+  50%{
+    transform:translateY(-10px) rotate(1deg);
+  }
 }
 
 .spark{
+  position:absolute;
   width:5px;
   height:5px;
   border-radius:50%;
   background:var(--gold2);
-  box-shadow:0 0 12px var(--gold2);
-  position:absolute;
+  box-shadow:0 0 12px var(--gold);
+  animation:spark 3s ease-in-out infinite;
 }
 
-.s1{top:15%;right:10%}
-.s2{bottom:14%;left:8%}
-.s3{top:48%;left:3%}
-
-@keyframes float{
-  0%,100%{transform:rotate(-2deg) translateY(0)}
-  50%{transform:rotate(2deg) translateY(-12px)}
+.s1{
+  top:18%;
+  left:16%;
 }
 
-section{
-  padding:85px 7%;
+.s2{
+  right:16%;
+  top:32%;
+  animation-delay:1s;
+}
+
+.s3{
+  left:25%;
+  bottom:18%;
+  animation-delay:2s;
+}
+
+@keyframes spark{
+  50%{
+    transform:scale(2);
+    opacity:.35;
+  }
+}
+
+/* SECTIONS */
+
+.section{
+  max-width:1300px;
+  margin:auto;
+  padding:85px 5%;
 }
 
 .sectionHead{
   display:flex;
   justify-content:space-between;
   align-items:end;
-  gap:30px;
-  margin-bottom:30px;
+  gap:25px;
+  margin-bottom:28px;
 }
 
 .kicker{
-  color:var(--gold);
-  letter-spacing:3px;
   font-size:9px;
-  font-weight:bold;
-  margin-bottom:8px;
+  color:var(--gold2);
+  letter-spacing:3px;
 }
 
-.sectionHead h2{
-  font-family:Georgia,serif;
-  font-size:38px;
+.section h2{
+  font:42px Georgia,serif;
   font-weight:400;
+  margin:8px 0 0;
 }
 
 .sectionHead p{
+  max-width:410px;
   color:#888;
-  max-width:390px;
-  line-height:1.6;
   font-size:12px;
+  line-height:1.6;
 }
 
-.collections{
+/* CATEGORIES */
+
+.categories{
   display:grid;
   grid-template-columns:repeat(5,1fr);
   gap:12px;
 }
 
-.collection{
-  min-height:135px;
-  padding:22px 16px;
+.cat{
+  min-height:118px;
+  padding:20px;
   border:1px solid var(--line);
-  background:linear-gradient(145deg,#111113,#090909);
-  border-radius:10px;
-  transition:.3s;
-  cursor:pointer;
+  border-radius:14px;
+  background:linear-gradient(145deg,#111,#080808);
+  transition:.25s;
   position:relative;
   overflow:hidden;
+  color:#fff;
+  text-align:left;
 }
 
-.collection:before{
+.cat:after{
   content:"";
   position:absolute;
-  width:80px;
-  height:80px;
+  width:75px;
+  height:75px;
   border-radius:50%;
-  background:rgba(217,164,65,.07);
-  right:-30px;
-  top:-30px;
+  right:-25px;
+  top:-25px;
+  background:rgba(217,164,65,.08);
 }
 
-.collection:hover{
+.cat:hover{
   transform:translateY(-5px);
   border-color:rgba(255,226,154,.5);
 }
 
-.collectionIcon{
+.cat .emoji{
   font-size:26px;
-  margin-bottom:14px;
 }
 
-.collection strong{
+.cat b{
   display:block;
+  margin-top:12px;
   font-size:12px;
-  margin-bottom:6px;
 }
 
-.collection span{
+.cat small{
   color:#777;
   font-size:10px;
 }
 
-.productsSection{
-  background:
-    radial-gradient(circle at 50% 0%,rgba(140,80,0,.09),transparent 35%);
+/* SHOP */
+
+.shopbar{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:24px;
 }
 
 .filters{
   display:flex;
-  gap:9px;
+  gap:8px;
   flex-wrap:wrap;
-  margin-bottom:25px;
 }
 
 .filter{
-  border:1px solid #29292d;
-  background:#0d0d0f;
-  color:#999;
-  border-radius:30px;
-  padding:9px 15px;
+  border:1px solid #262628;
+  background:#0b0b0c;
+  color:#aaa;
+  padding:10px 14px;
+  border-radius:99px;
   font-size:10px;
-  transition:.2s;
 }
 
 .filter.active,
 .filter:hover{
-  color:#090909;
   background:var(--gold2);
+  color:#090909;
   border-color:var(--gold2);
 }
 
-.searchBox{
-  margin-left:auto;
-  width:230px;
-  background:#0c0c0e;
-  border:1px solid #29292d;
-  border-radius:6px;
-  color:white;
-  padding:11px 13px;
+.search{
+  width:260px;
+  border:1px solid #252527;
+  background:#090909;
+  color:#fff;
+  padding:12px 14px;
+  border-radius:8px;
   outline:none;
+  font-size:11px;
 }
 
-.searchBox:focus{border-color:var(--gold)}
+.search:focus{
+  border-color:var(--gold);
+}
 
-.productGrid{
+/* PRODUCTS */
+
+.products{
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(3,1fr);
   gap:18px;
 }
 
-.product{
-  background:linear-gradient(145deg,#151517,#0c0c0e);
-  border:1px solid var(--line);
-  border-radius:12px;
+.card{
+  background:linear-gradient(145deg,#121214,#070707);
+  border:1px solid #252528;
+  border-radius:18px;
   overflow:hidden;
+  position:relative;
   transition:.3s;
+  box-shadow:0 18px 45px rgba(0,0,0,.25);
+}
+
+.card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(217,164,65,.48);
+  box-shadow:0 25px 60px rgba(0,0,0,.5);
+}
+
+.productVisual{
+  height:330px;
   position:relative;
-}
-
-.product:hover{
-  transform:translateY(-6px);
-  border-color:rgba(255,226,154,.45);
-  box-shadow:var(--shadow);
-}
-
-.productImage{
-  height:260px;
-  background:#111;
+  display:grid;
+  place-items:center;
   overflow:hidden;
-  position:relative;
+  background:
+  radial-gradient(circle at 50% 42%,rgba(217,164,65,.12),transparent 45%),
+  #080808;
 }
 
-.productImage img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-  transition:.5s;
-}
-
-.product:hover .productImage img{
-  transform:scale(1.06);
-}
-
-.badge{
+.productVisual:before{
+  content:"";
   position:absolute;
-  left:12px;
-  top:12px;
-  background:rgba(5,5,5,.8);
+  inset:16px;
+  border:1px solid rgba(217,164,65,.08);
+  border-radius:14px;
+}
+
+.productSVG{
+  width:74%;
+  height:74%;
+  filter:drop-shadow(0 18px 18px rgba(0,0,0,.65));
+  transition:.5s;
+  transform:perspective(700px) rotateY(-8deg);
+}
+
+.card:hover .productSVG{
+  transform:
+  perspective(700px)
+  rotateY(7deg)
+  translateY(-5px)
+  scale(1.04);
+}
+
+.cardBody{
+  padding:18px;
+}
+
+.tag{
+  font-size:8px;
   color:var(--gold2);
-  border:1px solid var(--line);
-  padding:6px 9px;
-  border-radius:20px;
-  font-size:8px;
-  letter-spacing:1px;
-  z-index:2;
+  letter-spacing:2px;
 }
 
-.productInfo{padding:17px}
-
-.productInfo small{
-  color:var(--gold);
-  font-size:8px;
-  letter-spacing:1.5px;
+.card h3{
+  font:24px Georgia,serif;
+  margin:8px 0;
 }
 
-.productInfo h3{
-  font-family:Georgia,serif;
-  font-weight:400;
-  font-size:20px;
-  margin:7px 0;
-}
-
-.productInfo p{
-  color:#777;
-  font-size:10px;
+.card p{
+  font-size:11px;
+  color:#888;
   line-height:1.5;
-  min-height:31px;
-}
-
-.priceRow{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-top:15px;
+  min-height:34px;
 }
 
 .price{
+  font-weight:900;
   color:var(--gold2);
-  font-size:17px;
-  font-weight:800;
+  font-size:16px;
 }
 
-.addBtn{
+.old{
+  font-size:10px;
+  color:#666;
+  text-decoration:line-through;
+  margin-left:6px;
+}
+
+.add{
+  width:100%;
+  margin-top:14px;
+  padding:13px;
   border:1px solid var(--gold);
-  background:#121212;
-  color:var(--gold2);
-  border-radius:6px;
-  padding:9px 11px;
-  font-size:9px;
-  font-weight:800;
+  background:linear-gradient(135deg,#f3c455,#a46c14);
+  border-radius:9px;
+  font-weight:900;
+  font-size:11px;
+  color:#080808;
 }
 
-.addBtn:hover{
-  background:var(--gold2);
-  color:#050505;
+.add:hover{
+  filter:brightness(1.1);
+  transform:translateY(-1px);
 }
 
-.about{
+.empty{
+  grid-column:1/-1;
+  text-align:center;
+  color:#777;
+  padding:55px;
+  border:1px dashed #292929;
+  border-radius:15px;
+}
+
+/* STORY */
+
+.story{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:50px;
+  gap:35px;
   align-items:center;
 }
 
-.aboutVisual{
-  min-height:420px;
+.story img{
+  width:100%;
+  border-radius:20px;
   border:1px solid var(--line);
-  border-radius:15px;
-  background:
-    linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55)),
-    url("https://images.unsplash.com/photo-1577083288073-40892c0860a4?auto=format&fit=crop&w=1000&q=85") center/cover;
-  position:relative;
-  overflow:hidden;
+  box-shadow:var(--shadow);
 }
 
-.aboutVisual:after{
-  content:"HANDCRAFTED • HEMZO • RESIN ART";
-  position:absolute;
-  left:25px;
-  bottom:22px;
+.story h2{
+  font:52px Georgia,serif;
+  margin:10px 0;
+}
+
+.story h2 span{
   color:var(--gold2);
-  font-size:9px;
-  letter-spacing:3px;
 }
 
-.aboutText h2{
-  font-family:Georgia,serif;
-  font-size:45px;
-  font-weight:400;
-  line-height:1;
-  margin-bottom:20px;
-}
-
-.aboutText h2 span{color:var(--gold2)}
-
-.aboutText p{
+.story p{
   color:#999;
   line-height:1.8;
   font-size:13px;
-  margin-bottom:16px;
 }
 
-.features{
+.values{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:12px;
   margin-top:25px;
 }
 
-.feature{
-  border:1px solid var(--line);
+.value{
+  border:1px solid #242426;
   padding:18px;
-  border-radius:10px;
-  background:#0d0d0f;
+  border-radius:12px;
 }
 
-.feature b{
-  display:block;
+.value b{
   font-size:11px;
-  margin-bottom:6px;
 }
 
-.feature span{
-  color:#777;
-  font-size:9px;
-  line-height:1.5;
+.value p{
+  font-size:10px;
+  margin:8px 0 0;
 }
+
+/* FOOTER */
 
 .footer{
-  padding:60px 7% 30px;
   border-top:1px solid var(--line);
-  background:#070707;
+  padding:55px 5%;
+  background:#050505;
 }
 
 .footerGrid{
+  max-width:1300px;
+  margin:auto;
   display:grid;
-  grid-template-columns:2fr 1fr 1fr 1fr;
-  gap:40px;
-  margin-bottom:50px;
+  grid-template-columns:1.4fr 1fr 1fr 1fr;
+  gap:30px;
 }
 
-.footer h3{
-  font-family:Georgia,serif;
+.footer img{
+  width:90px;
+}
+
+.footer h4{
   color:var(--gold2);
-  font-weight:400;
-  margin-bottom:15px;
+  margin:0 0 14px;
 }
 
-.footer p,.footer a{
-  color:#777;
+.footer p,
+.footer a{
+  color:#888;
   font-size:11px;
-  line-height:2;
-  display:block;
+  line-height:1.8;
 }
 
-.footer a:hover{color:var(--gold2)}
-
-.copyright{
-  border-top:1px solid #191919;
-  padding-top:20px;
-  color:#555;
-  font-size:9px;
+.copy{
   text-align:center;
+  color:#555;
+  font-size:10px;
+  margin-top:35px;
 }
+
+/* CART */
 
 .overlay{
   position:fixed;
   inset:0;
-  background:rgba(0,0,0,.7);
-  backdrop-filter:blur(8px);
-  z-index:1500;
-  display:none;
+  background:rgba(0,0,0,.72);
+  backdrop-filter:blur(5px);
+  z-index:80;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
 }
 
-.overlay.show{display:block}
+.overlay.open{
+  opacity:1;
+  pointer-events:auto;
+}
 
-.cartDrawer{
+.cart{
   position:fixed;
-  z-index:1600;
   right:0;
   top:0;
-  width:min(420px,92vw);
-  height:100vh;
-  background:#0b0b0d;
+  height:100%;
+  width:min(430px,94vw);
+  background:#090909;
   border-left:1px solid var(--line);
+  z-index:90;
   transform:translateX(105%);
   transition:.35s;
+  box-shadow:-30px 0 80px rgba(0,0,0,.7);
   display:flex;
   flex-direction:column;
 }
 
-.cartDrawer.show{transform:translateX(0)}
+.cart.open{
+  transform:translateX(0);
+}
 
 .cartHead{
-  padding:22px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  border-bottom:1px solid var(--line);
+  padding:22px;
+  border-bottom:1px solid #222;
 }
 
-.cartHead h2{
-  font-family:Georgia,serif;
-  font-weight:400;
+.cartHead h3{
+  font:28px Georgia,serif;
+  margin:0;
 }
 
-.closeBtn{
-  width:35px;
-  height:35px;
-  border:1px solid #333;
-  border-radius:50%;
-  background:#111;
-  color:#ddd;
+.close{
+  background:none;
+  border:0;
+  color:#fff;
+  font-size:28px;
 }
 
 .cartItems{
   flex:1;
   overflow:auto;
-  padding:18px;
-}
-
-.empty{
-  color:#666;
-  text-align:center;
-  padding:70px 20px;
-  font-size:12px;
+  padding:15px;
 }
 
 .cartItem{
   display:grid;
-  grid-template-columns:65px 1fr auto;
+  grid-template-columns:72px 1fr auto;
   gap:12px;
+  padding:14px 0;
+  border-bottom:1px solid #202022;
   align-items:center;
-  padding:12px 0;
-  border-bottom:1px solid #1d1d1f;
 }
 
-.cartItem img{
+.cartThumb{
+  width:72px;
+  height:72px;
+  border-radius:12px;
+  background:#111;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+
+.cartThumb svg{
   width:65px;
   height:65px;
-  object-fit:cover;
-  border-radius:8px;
 }
 
 .cartItem h4{
-  font-family:Georgia,serif;
-  font-weight:400;
-  font-size:14px;
+  margin:0 0 5px;
+  font-size:12px;
 }
 
 .cartItem small{
-  color:#777;
-  font-size:9px;
+  color:#888;
 }
 
 .qty{
   display:flex;
   align-items:center;
-  gap:7px;
-  margin-top:7px;
+  gap:8px;
+  margin-top:9px;
 }
 
 .qty button{
-  width:22px;
-  height:22px;
+  width:24px;
+  height:24px;
   border:1px solid #333;
   background:#111;
-  color:#ddd;
-  border-radius:4px;
+  color:#fff;
+  border-radius:5px;
 }
-
-.qty span{font-size:10px}
 
 .remove{
-  border:0;
   background:none;
+  border:0;
   color:#777;
-  font-size:9px;
-  margin-top:5px;
+  font-size:18px;
 }
 
-.cartBottom{
-  border-top:1px solid var(--line);
+.cartFoot{
+  border-top:1px solid #222;
   padding:20px;
 }
 
-.total{
+.subtotal{
   display:flex;
   justify-content:space-between;
+  font-size:14px;
   margin-bottom:15px;
-  color:#aaa;
 }
-
-.total strong{color:var(--gold2);font-size:20px}
 
 .checkout{
   width:100%;
   padding:15px;
+  background:linear-gradient(135deg,#f4c95e,#a86f16);
   border:0;
-  border-radius:6px;
-  background:linear-gradient(135deg,#b77912,#ffe29a,#c78b20);
-  color:#080808;
+  border-radius:9px;
   font-weight:900;
+}
+
+.note{
+  text-align:center;
+  color:#777;
+  font-size:9px;
+  margin-top:10px;
+}
+
+/* FLYING PRODUCT */
+
+.fly{
+  position:fixed;
+  z-index:140;
+  pointer-events:none;
+  width:105px;
+  height:105px;
+  border-radius:18px;
+  background:#0b0b0b;
+  border:1px solid var(--gold);
+  display:grid;
+  place-items:center;
+  box-shadow:0 0 35px rgba(217,164,65,.45);
+  transition:
+  transform 900ms cubic-bezier(.2,.8,.2,1),
+  opacity 900ms;
+}
+
+.fly svg{
+  width:90px;
+  height:90px;
+}
+
+/* ANIMATIONS */
+
+@keyframes bloom{
+  0%{
+    transform:scale(.35) rotate(-15deg);
+    opacity:.2;
+  }
+  45%{
+    transform:scale(1.35) rotate(7deg);
+  }
+  75%{
+    transform:scale(.95) rotate(0);
+  }
+  100%{
+    transform:scale(1);
+  }
+}
+
+@keyframes run{
+  0%{
+    transform:scale(.7) translateX(-40px);
+  }
+  30%{
+    transform:scale(1.2) translateX(10px);
+  }
+  55%{
+    transform:scale(1) translateX(-10px);
+  }
+  100%{
+    transform:scale(.8) translateX(40px);
+  }
+}
+
+@keyframes flutter{
+  25%{
+    transform:rotate(10deg) translateY(-12px);
+  }
+  50%{
+    transform:rotate(-12deg) translateY(2px);
+  }
+  75%{
+    transform:rotate(10deg) translateY(-10px);
+  }
+}
+
+@keyframes wave{
+  50%{
+    transform:scale(1.12) rotate(-5deg);
+  }
+}
+
+@keyframes spinOpen{
+  50%{
+    transform:rotate(180deg) scale(1.25);
+  }
+  100%{
+    transform:rotate(360deg) scale(1);
+  }
+}
+
+@keyframes pulseHeart{
+  50%{
+    transform:scale(1.3);
+    filter:drop-shadow(0 0 20px #4ab3ff);
+  }
 }
 
 .toast{
   position:fixed;
   left:50%;
-  bottom:25px;
-  transform:translate(-50%,30px);
-  opacity:0;
-  z-index:3000;
-  background:#111;
+  bottom:24px;
+  transform:translate(-50%,25px);
+  background:#101010;
   border:1px solid var(--gold);
-  color:var(--gold2);
-  padding:12px 18px;
-  border-radius:30px;
-  font-size:11px;
-  transition:.3s;
+  color:#fff;
+  padding:13px 18px;
+  border-radius:99px;
+  z-index:150;
+  opacity:0;
   pointer-events:none;
+  transition:.35s;
+  box-shadow:0 10px 40px rgba(0,0,0,.7);
+  font-size:11px;
 }
 
 .toast.show{
@@ -817,288 +932,548 @@ section{
   transform:translate(-50%,0);
 }
 
-.lifeBurst{
-  position:fixed;
-  z-index:2900;
-  left:50%;
-  top:50%;
-  pointer-events:none;
-}
+/* MOBILE */
 
-.lifeParticle{
-  position:absolute;
-  font-size:20px;
-  animation:life 900ms ease-out forwards;
-}
+@media(max-width:900px){
 
-@keyframes life{
-  0%{
-    transform:translate(0,0) scale(.4);
-    opacity:1;
+  .nav{
+    height:62px;
+    padding:6px 4%;
   }
-  100%{
-    transform:translate(var(--x),var(--y)) scale(1.2);
-    opacity:0;
+
+  .brand{
+    min-width:0;
   }
-}
 
-.mobileMenu{
-  display:none;
-}
+  .brand img{
+    width:44px;
+    height:44px;
+  }
 
-.noResults{
-  grid-column:1/-1;
-  padding:60px;
-  text-align:center;
-  color:#666;
-  border:1px dashed #29292d;
-  border-radius:10px;
-}
+  .brand span{
+    font-size:16px;
+  }
 
-@media(max-width:1000px){
-  nav{display:none}
-  .collections{grid-template-columns:repeat(3,1fr)}
-  .productGrid{grid-template-columns:repeat(2,1fr)}
-  .hero{grid-template-columns:1fr}
-  .heroArt{order:-1;min-height:360px}
-  .about{grid-template-columns:1fr}
-  .footerGrid{grid-template-columns:1fr 1fr}
-}
+  .navlinks{
+    display:none;
+  }
 
-@media(max-width:600px){
-  header{height:62px;padding:0 18px}
-  .brandText strong{font-size:16px}
-  .brandText span{font-size:6px}
-  .logoMark{width:36px;height:36px;font-size:15px}
-  .actions{gap:5px}
-  .iconBtn{width:35px;height:35px}
+  .menu{
+    display:block;
+  }
+
   .hero{
-    padding:55px 20px 70px;
-    min-height:auto;
+    grid-template-columns:1fr;
+    padding-top:35px;
   }
-  .hero h1{font-size:54px}
-  .hero p{font-size:12px}
-  .heroArt{min-height:320px}
-  .orbit{width:300px}
-  .logoHero{width:160px;height:160px}
-  .logoHeroInner b{font-size:48px}
-  section{padding:60px 20px}
-  .sectionHead{display:block}
-  .sectionHead p{margin-top:15px}
-  .sectionHead h2{font-size:32px}
-  .collections{grid-template-columns:repeat(2,1fr)}
-  .collection{min-height:120px}
-  .productGrid{grid-template-columns:1fr 1fr;gap:10px}
-  .productImage{height:190px}
-  .productInfo{padding:12px}
-  .productInfo h3{font-size:16px}
-  .price{font-size:14px}
-  .addBtn{padding:8px}
-  .searchBox{width:100%;margin:5px 0 0}
-  .filters{margin-bottom:10px}
-  .aboutVisual{min-height:300px}
-  .features{grid-template-columns:1fr}
-  .footerGrid{grid-template-columns:1fr}
+
+  .heroArt{
+    min-height:350px;
+    order:-1;
+  }
+
+  .heroArt:before{
+    width:300px;
+    height:300px;
+  }
+
+  .heroArt:after{
+    width:220px;
+    height:220px;
+  }
+
+  .heroLogo{
+    width:300px;
+  }
+
+  .section{
+    padding:60px 4%;
+  }
+
+  .categories{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .products{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .story{
+    grid-template-columns:1fr;
+  }
+
+  .footerGrid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .sectionHead{
+    display:block;
+  }
+
+  .sectionHead p{
+    margin-top:15px;
+  }
+
+  .shopbar{
+    display:block;
+  }
+
+  .search{
+    width:100%;
+    margin-top:12px;
+  }
+}
+
+@media(max-width:560px){
+
+  h1{
+    font-size:54px;
+  }
+
+  .hero p{
+    font-size:12px;
+  }
+
+  .heroArt{
+    min-height:310px;
+  }
+
+  .categories{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .products{
+    grid-template-columns:1fr;
+  }
+
+  .productVisual{
+    height:310px;
+  }
+
+  .values{
+    grid-template-columns:1fr;
+  }
+
+  .footerGrid{
+    grid-template-columns:1fr;
+  }
+
+  .brand small{
+    font-size:6px;
+  }
+
+  .navactions .iconbtn{
+    width:37px;
+    height:37px;
+  }
+
+  .section h2{
+    font-size:36px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="topbar">HANDCRAFTED • PREMIUM RESIN ART • MADE WITH PASSION</div>
+<div class="topbar">
+HANDCRAFTED • PREMIUM RESIN ART • MADE WITH PASSION
+</div>
 
-<header>
-  <a class="brand" href="#home">
-    <div class="logoMark">HZ</div>
-    <div class="brandText">
-      <strong>HEMZO</strong>
-      <span>RESIN ART & CRAFTS</span>
-    </div>
-  </a>
+<header class="nav">
 
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#collections">Shop</a>
-    <a href="#products">Collections</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<a class="brand" href="#home">
 
-  <div class="actions">
-    <button class="iconBtn" id="searchTop" aria-label="Search">⌕</button>
-    <button class="iconBtn" id="cartTop" aria-label="Cart">
-      🛒
-      <span class="cartCount" id="cartCount">0</span>
-    </button>
-  </div>
+<img
+src="https://raw.githubusercontent.com/365smokeoff-stack/hemzo-resin-art/main/file_000000009f1c82088a64ba039058c3ca.png"
+alt="HEMZO logo">
+
+<span>
+HEMZO
+<small>RESIN ART & CRAFTS</small>
+</span>
+
+</a>
+
+<nav class="navlinks">
+<a href="#home">Home</a>
+<a href="#shop">Shop</a>
+<a href="#categories">Categories</a>
+<a href="#story">About</a>
+</nav>
+
+<div class="navactions">
+
+<button class="iconbtn menu"
+onclick="scrollToId('shop')">
+☰
+</button>
+
+<button class="iconbtn"
+onclick="focusSearch()">
+⌕
+</button>
+
+<button class="iconbtn"
+onclick="openCart()">
+🛒
+<span class="badge" id="cartCount">0</span>
+</button>
+
+</div>
 </header>
 
 <main>
 
 <section class="hero" id="home">
-  <div class="heroContent">
-    <div class="eyebrow">✦ HEMZO SIGNATURE COLLECTION</div>
 
-    <h1>
-      Art that<br>
-      <span>comes alive.</span>
-    </h1>
+<div class="heroCopy">
 
-    <p>
-      Discover handcrafted resin jewellery, flower pendants,
-      animal-inspired creations, custom gifts and timeless
-      handmade art — designed to make every piece feel alive.
-    </p>
+<span class="eyebrow">
+✦ HEMZO SIGNATURE COLLECTION
+</span>
 
-    <div class="heroButtons">
-      <button class="btn btnGold" id="exploreBtn">EXPLORE COLLECTION</button>
-      <button class="btn" id="categoryBtn">VIEW CATEGORIES</button>
-    </div>
-  </div>
+<h1>
+Art that<br>
+<span>comes alive.</span>
+</h1>
 
-  <div class="heroArt">
-    <div class="orbit">
-      <div class="spark s1"></div>
-      <div class="spark s2"></div>
-      <div class="spark s3"></div>
+<p>
+Handcrafted resin pendants, earrings, animal-inspired creations,
+keychains and gifts — designed so every piece feels like a story of its own.
+</p>
 
-      <div class="logoHero">
-        <div class="logoHeroInner">
-          <b>HZ</b>
-          <div>HEMZO</div>
-          <div>RESIN ART • CRAFTS</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="ctas">
 
-<section id="collections">
-  <div class="sectionHead">
-    <div>
-      <div class="kicker">DISCOVER</div>
-      <h2>Our Collections</h2>
-    </div>
-    <p>
-      Every collection is created to bring a different
-      emotion, story and personality into your hands.
-    </p>
-  </div>
+<button
+class="btn"
+onclick="scrollToId('shop')">
+SHOP COLLECTION
+</button>
 
-  <div class="collections">
+<button
+class="btn alt"
+onclick="scrollToId('categories')">
+VIEW CATEGORIES
+</button>
 
-    <div class="collection" data-category="Pendants">
-      <div class="collectionIcon">🌸</div>
-      <strong>Flower Pendants</strong>
-      <span>Hand-preserved beauty</span>
-    </div>
+</div>
 
-    <div class="collection" data-category="Animals">
-      <div class="collectionIcon">🐺</div>
-      <strong>Resin Animals</strong>
-      <span>Signature art</span>
-    </div>
+</div>
 
-    <div class="collection" data-category="Earrings">
-      <div class="collectionIcon">💎</div>
-      <strong>Earrings</strong>
-      <span>Elegant handmade</span>
-    </div>
+<div class="heroArt">
 
-    <div class="collection" data-category="Keychains">
-      <div class="collectionIcon">🔑</div>
-      <strong>Keychains</strong>
-      <span>Personalized</span>
-    </div>
+<i class="spark s1"></i>
+<i class="spark s2"></i>
+<i class="spark s3"></i>
 
-    <div class="collection" data-category="Home">
-      <div class="collectionIcon">🏠</div>
-      <strong>Home Décor</strong>
-      <span>Timeless creations</span>
-    </div>
+<img
+class="heroLogo"
+src="https://raw.githubusercontent.com/365smokeoff-stack/hemzo-resin-art/main/file_000000009f1c82088a64ba039058c3ca.png"
+alt="HEMZO">
 
-  </div>
-</section>
-
-<section class="productsSection" id="products">
-
-  <div class="sectionHead">
-    <div>
-      <div class="kicker">THE COLLECTION</div>
-      <h2>Featured Creations</h2>
-    </div>
-    <p>Select a piece, feel the design and add your favourite creation to your collection.</p>
-  </div>
-
-  <div class="filters">
-    <button class="filter active" data-filter="All">All</button>
-    <button class="filter" data-filter="Pendants">Pendants</button>
-    <button class="filter" data-filter="Animals">Animals</button>
-    <button class="filter" data-filter="Earrings">Earrings</button>
-    <button class="filter" data-filter="Keychains">Keychains</button>
-    <button class="filter" data-filter="Home">Home</button>
-
-    <input
-      class="searchBox"
-      id="searchInput"
-      type="search"
-      placeholder="Search creations..."
-      aria-label="Search creations"
-    >
-  </div>
-
-  <div class="productGrid" id="productGrid"></div>
+</div>
 
 </section>
 
-<section id="about">
 
-  <div class="about">
+<section class="section" id="categories">
 
-    <div class="aboutVisual"></div>
+<div class="sectionHead">
 
-    <div class="aboutText">
-      <div class="kicker">THE HEMZO STORY</div>
+<div>
 
-      <h2>
-        Small pieces.<br>
-        <span>Big emotions.</span>
-      </h2>
+<div class="kicker">
+DISCOVER
+</div>
 
-      <p>
-        HEMZO is built around one simple idea:
-        handmade art should feel personal.
-      </p>
+<h2>
+Shop by Category
+</h2>
 
-      <p>
-        Every resin creation is designed with attention
-        to detail, texture, colour and character — turning
-        ordinary moments into something worth keeping.
-      </p>
+</div>
 
-      <div class="features">
-        <div class="feature">
-          <b>✦ HANDCRAFTED</b>
-          <span>Made with patience and attention to detail.</span>
-        </div>
+<p>
+Every collection is created to bring a different emotion,
+story and personality into your hands.
+</p>
 
-        <div class="feature">
-          <b>✦ UNIQUE</b>
-          <span>Every piece carries its own character.</span>
-        </div>
+</div>
 
-        <div class="feature">
-          <b>✦ PERSONAL</b>
-          <span>Custom creations made for meaningful moments.</span>
-        </div>
-      </div>
-    </div>
+<div class="categories">
 
-  </div>
+<button
+class="cat"
+onclick="setFilter('Pendants')">
+
+<span class="emoji">🌸</span>
+
+<b>
+Flower Pendants
+</b>
+
+<small>
+Hand-preserved beauty
+</small>
+
+</button>
+
+
+<button
+class="cat"
+onclick="setFilter('Animals')">
+
+<span class="emoji">🦌</span>
+
+<b>
+Resin Animals
+</b>
+
+<small>
+Signature art
+</small>
+
+</button>
+
+
+<button
+class="cat"
+onclick="setFilter('Earrings')">
+
+<span class="emoji">💎</span>
+
+<b>
+Earrings
+</b>
+
+<small>
+Elegant handmade
+</small>
+
+</button>
+
+
+<button
+class="cat"
+onclick="setFilter('Keychains')">
+
+<span class="emoji">🔑</span>
+
+<b>
+Keychains
+</b>
+
+<small>
+Personalized
+</small>
+
+</button>
+
+
+<button
+class="cat"
+onclick="setFilter('Home')">
+
+<span class="emoji">✨</span>
+
+<b>
+Home Décor
+</b>
+
+<small>
+Timeless creations
+</small>
+
+</button>
+
+</div>
 
 </section>
 
-<section id="contact">
-  <div class="sectionHead">
-    <div>
-      <div
+
+<section class="section" id="shop">
+
+<div class="sectionHead">
+
+<div>
+
+<div class="kicker">
+THE COLLECTION
+</div>
+
+<h2>
+Featured Creations
+</h2>
+
+</div>
+
+<p>
+Select a piece. Watch it come alive.
+Add it to your collection.
+</p>
+
+</div>
+
+
+<div class="shopbar">
+
+<div class="filters" id="filters">
+
+<button
+class="filter active"
+onclick="setFilter('All')">
+All
+</button>
+
+<button
+class="filter"
+onclick="setFilter('Pendants')">
+Pendants
+</button>
+
+<button
+class="filter"
+onclick="setFilter('Animals')">
+Animals
+</button>
+
+<button
+class="filter"
+onclick="setFilter('Earrings')">
+Earrings
+</button>
+
+<button
+class="filter"
+onclick="setFilter('Keychains')">
+Keychains
+</button>
+
+<button
+class="filter"
+onclick="setFilter('Home')">
+Home
+</button>
+
+</div>
+
+<input
+id="search"
+class="search"
+oninput="renderProducts()"
+placeholder="Search creations...">
+
+</div>
+
+<div
+class="products"
+id="products">
+</div>
+
+</section>
+
+
+<section
+class="section story"
+id="story">
+
+<img
+src="https://raw.githubusercontent.com/365smokeoff-stack/hemzo-resin-art/main/file_00000000cecc82089e8dfca8394b04d0.png"
+alt="HEMZO brand story and packaging">
+
+<div>
+
+<div class="kicker">
+THE HEMZO STORY
+</div>
+
+<h2>
+Small pieces.<br>
+<span>Big emotions.</span>
+</h2>
+
+<p>
+HEMZO is built around one simple idea:
+handmade art should feel personal.
+Every resin creation is designed with attention to detail,
+texture, colour and character — turning ordinary moments
+into something worth keeping.
+</p>
+
+<div class="values">
+
+<div class="value">
+<b>✦ HANDCRAFTED</b>
+<p>
+Made with patience and attention to detail.
+</p>
+</div>
+
+<div class="value">
+<b>✦ UNIQUE</b>
+<p>
+Every piece carries its own character.
+</p>
+</div>
+
+<div class="value">
+<b>✦ PERSONAL</b>
+<p>
+Custom creations for meaningful moments.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<footer class="footer">
+
+<div class="footerGrid">
+
+<div>
+
+<img
+src="https://raw.githubusercontent.com/365smokeoff-stack/hemzo-resin-art/main/file_000000009f1c82088a64ba039058c3ca.png"
+alt="HEMZO">
+
+<p>
+Where creativity becomes timeless art.
+</p>
+
+</div>
+
+
+<div>
+
+<h4>
+QUICK LINKS
+</h4>
+
+<a href="#home">Home</a>
+<br>
+
+<a href="#shop">Shop</a>
+<br>
+
+<a href="#categories">Categories</a>
+<br>
+
+<a href="#story">About</a>
+
+</div>
+
+
+<div>
+
+<h4>
+CUSTOMER
+</h4>
+
+<a href="#shop">
+Fea
