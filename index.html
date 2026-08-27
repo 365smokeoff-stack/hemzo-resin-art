@@ -1,845 +1,1188 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050505">
 <meta name="description" content="HEMZO — Premium Resin Art & Crafts">
 <title>HEMZO — Resin Art & Crafts</title>
 
 <style>
+:root{
+--bg:#050505;
+--panel:#0d0d0e;
+--gold:#e7ad3c;
+--gold2:#ffe08a;
+--white:#fff8e8;
+--muted:#a79e8d;
+--line:rgba(231,173,60,.22);
+}
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+
+html{
+scroll-behavior:smooth
+}
+
 body{
 margin:0;
-background:#050505;
-color:#fff8e8;
+background:
+radial-gradient(circle at 50% 10%,#241706 0,#090704 30%,#050505 70%);
+color:var(--white);
 font-family:Arial,Helvetica,sans-serif;
 overflow-x:hidden
 }
-a{text-decoration:none;color:inherit}
-button,input{font:inherit}
-button{cursor:pointer}
-.wrap{width:min(1150px,calc(100% - 28px));margin:auto}
 
-:root{
---gold:#e7ad3c;
---gold2:#ffe08a;
---purple:#743cff;
---blue:#159cff;
---dark:#080808;
---line:rgba(231,173,60,.25);
---muted:#999184
+button,input{
+font:inherit
+}
+
+button{
+cursor:pointer
+}
+
+a{
+color:inherit;
+text-decoration:none
+}
+
+.wrap{
+width:min(1180px,calc(100% - 32px));
+margin:auto
 }
 
 /* INTRO */
+
 #intro{
 position:fixed;
 inset:0;
 background:#020202;
+display:grid;
+place-items:center;
 z-index:9999;
-display:flex;
-align-items:center;
-justify-content:center;
 transition:.7s
 }
-.introBox{text-align:center}
-.introBox img{
-width:180px;
-max-width:60vw;
-animation:float 2s ease-in-out infinite;
-filter:drop-shadow(0 0 30px rgba(255,200,70,.25))
-}
-.introBox p{
-font-size:10px;
-letter-spacing:5px;
-color:var(--gold2);
-margin-top:18px
-}
-@keyframes float{
-50%{transform:translateY(-8px)}
+
+.intro-inner{
+text-align:center
 }
 
-/* TOP */
-.top{
-border-bottom:1px solid var(--line);
-background:#020202;
-font-size:11px;
-color:#d9c89f;
-padding:8px 0
+.intro-logo{
+width:170px;
+max-width:60vw;
+filter:drop-shadow(0 0 30px rgba(255,193,67,.25));
+animation:float 2.8s ease-in-out infinite
 }
-.top .wrap{
+
+.intro-text{
+margin-top:18px;
+letter-spacing:5px;
+font-size:11px;
+color:var(--gold2)
+}
+
+@keyframes float{
+50%{transform:translateY(-8px) scale(1.02)}
+}
+
+/* TOP BAR */
+
+.topbar{
+border-bottom:1px solid var(--line);
+font-size:11px;
+color:#e8d8b0;
+padding:9px 0;
+background:#030303
+}
+
+.topbar .wrap{
 display:flex;
 justify-content:space-between;
-gap:10px
+gap:12px
+}
+
+.gold{
+color:var(--gold2)
 }
 
 /* NAV */
-nav{
+
+.nav{
 position:sticky;
 top:0;
 z-index:1000;
-background:rgba(5,5,5,.94);
-backdrop-filter:blur(12px);
+background:rgba(5,5,5,.92);
+backdrop-filter:blur(16px);
 border-bottom:1px solid var(--line)
 }
-.nav{
-height:70px;
+
+.navin{
+height:72px;
 display:flex;
 align-items:center;
-gap:20px
+gap:25px
 }
-.logo{
+
+.brand{
 display:flex;
 align-items:center;
-gap:10px;
+gap:12px;
 margin-right:auto
 }
-.logo img{
+
+.brand img{
 width:48px;
 height:48px;
 object-fit:cover;
 border-radius:50%;
-border:1px solid var(--gold)
+border:1px solid var(--gold);
+box-shadow:0 0 20px rgba(231,173,60,.16)
 }
-.logo strong{
+
+.brand b{
 font-family:Georgia,serif;
-font-size:22px;
+font-size:23px;
 letter-spacing:5px
 }
-.logo small{
+
+.brand small{
 display:block;
-font-size:7px;
-letter-spacing:2px;
-color:#958b78
+color:#9b927f;
+letter-spacing:3px;
+font-size:8px;
+margin-top:2px
 }
-.links{
+
+.navlinks{
 display:flex;
-gap:20px;
-font-size:13px
+gap:22px;
+font-size:13px;
+color:#ddd
 }
-.links a:hover{color:var(--gold2)}
-.navbtn{
+
+.navlinks a:hover{
+color:var(--gold2)
+}
+
+.nav-actions{
+display:flex;
+gap:8px
+}
+
+.iconbtn{
 width:42px;
 height:42px;
 border-radius:50%;
 border:1px solid var(--line);
-background:#0b0b0b;
+background:#090909;
 color:#fff;
 position:relative
 }
+
 .count{
 position:absolute;
-right:-3px;
-top:-4px;
-background:var(--gold2);
-color:#111;
-font-size:10px;
-font-weight:bold;
+right:-2px;
+top:-3px;
 min-width:18px;
 height:18px;
-border-radius:50%;
+border-radius:20px;
+background:var(--gold);
+color:#111;
+font-size:10px;
+font-weight:900;
 display:grid;
 place-items:center
 }
 
 /* HERO */
+
 .hero{
 min-height:650px;
 display:grid;
-grid-template-columns:1fr 1fr;
-gap:35px;
+grid-template-columns:1.05fr .95fr;
 align-items:center;
-padding:70px 0
+gap:30px;
+padding:70px 0 60px;
+position:relative
 }
-.tag{
-display:inline-block;
+
+.eyebrow{
+display:inline-flex;
 border:1px solid var(--line);
-border-radius:30px;
-padding:9px 15px;
+border-radius:999px;
+padding:10px 16px;
 color:var(--gold2);
 font-size:10px;
-font-weight:bold;
-letter-spacing:3px
+letter-spacing:3px;
+font-weight:800
 }
+
 .hero h1{
-font:clamp(52px,8vw,92px)/.9 Georgia,serif;
-margin:25px 0 20px
+font:clamp(54px,7vw,92px)/.9 Georgia,serif;
+margin:25px 0
 }
-.hero h1 span{color:var(--gold2)}
+
+.hero h1 span{
+color:var(--gold2)
+}
+
 .hero p{
+max-width:620px;
 color:#aaa394;
-line-height:1.8;
 font-size:15px;
-max-width:570px
+line-height:1.8
 }
-.actions{
+
+.hero-buttons{
 display:flex;
-gap:10px;
-flex-wrap:wrap;
-margin-top:28px
+gap:12px;
+margin-top:28px;
+flex-wrap:wrap
 }
+
 .btn{
 border:1px solid var(--gold);
-background:linear-gradient(135deg,#b96f00,#ffe08a);
-color:#111;
-font-weight:bold;
-padding:14px 20px;
-border-radius:9px
+background:linear-gradient(135deg,#d88d08,#ffd86b);
+color:#130e05;
+font-weight:900;
+padding:15px 22px;
+border-radius:9px;
+box-shadow:0 12px 35px rgba(231,173,60,.14);
+transition:.25s
 }
+
+.btn:hover{
+transform:translateY(-3px);
+box-shadow:0 18px 45px rgba(231,173,60,.24)
+}
+
 .btn.dark{
 background:#0b0b0b;
 color:#fff
 }
-.btn:hover{transform:translateY(-2px)}
-.heroArt{
-text-align:center;
-position:relative
-}
-.heroArt img{
-width:100%;
-max-width:540px;
-border-radius:22px;
-border:1px solid var(--line);
-box-shadow:0 30px 90px #000;
-animation:heroFloat 5s ease-in-out infinite
-}
-@keyframes heroFloat{
-50%{transform:translateY(-9px)}
+
+.hero-art{
+position:relative;
+min-height:470px;
+display:grid;
+place-items:center
 }
 
-/* SECTION */
-section{padding:80px 0}
-.head{
+.hero-art img{
+width:min(520px,100%);
+border-radius:24px;
+border:1px solid var(--line);
+box-shadow:
+0 40px 100px rgba(0,0,0,.7),
+0 0 80px rgba(231,173,60,.08);
+animation:heroFloat 6s ease-in-out infinite
+}
+
+@keyframes heroFloat{
+50%{
+transform:translateY(-10px) scale(1.01)
+}
+}
+
+/* SECTIONS */
+
+.section{
+padding:90px 0
+}
+
+.section-head{
 display:flex;
 justify-content:space-between;
 align-items:end;
-gap:20px;
+gap:25px;
 margin-bottom:28px
 }
+
 .kicker{
 color:var(--gold);
 font-size:10px;
 letter-spacing:4px;
-font-weight:bold
+font-weight:900
 }
-h2{
-font:clamp(38px,6vw,62px)/1 Georgia,serif;
-margin:9px 0 0
+
+.section h2{
+font:clamp(40px,6vw,64px)/1 Georgia,serif;
+margin:10px 0 0
 }
-.head p{
-color:#8d8679;
-max-width:430px;
-line-height:1.7;
-font-size:13px
+
+.section-head p{
+color:#8e877a;
+max-width:440px;
+font-size:13px;
+line-height:1.7
 }
 
 /* CATEGORIES */
+
 .categories{
 display:grid;
 grid-template-columns:repeat(5,1fr);
 gap:12px
 }
-.category{
-background:linear-gradient(145deg,#14120e,#080808);
+
+.cat{
+padding:25px 18px;
 border:1px solid var(--line);
-border-radius:15px;
-padding:23px 16px;
-transition:.25s
-}
-.category:hover{
-transform:translateY(-5px);
-border-color:var(--gold2)
-}
-.category .emoji{font-size:28px}
-.category b{
-display:block;
-margin-top:14px
-}
-.category small{
-display:block;
-color:#777;
-margin-top:6px
+border-radius:16px;
+background:linear-gradient(145deg,#11110f,#080808);
+transition:.3s;
+position:relative;
+overflow:hidden
 }
 
-/* SHOP BAR */
-.shopbar{
+.cat:hover{
+transform:translateY(-5px);
+border-color:rgba(255,215,120,.55)
+}
+
+.cat .emoji{
+font-size:30px
+}
+
+.cat b{
+display:block;
+margin-top:16px
+}
+
+.cat small{
+color:#80796d;
+display:block;
+margin-top:7px
+}
+
+/* TOOLBAR */
+
+.toolbar{
 display:flex;
 justify-content:space-between;
+gap:15px;
 align-items:center;
-gap:12px;
 margin-bottom:25px
 }
+
 .filters{
 display:flex;
-gap:7px;
+gap:8px;
 flex-wrap:wrap
 }
+
 .filter{
-border:1px solid var(--line);
-background:#0a0a0a;
-color:#aaa;
-border-radius:20px;
-padding:9px 14px;
-font-size:11px
-}
-.filter.active{
-background:var(--gold2);
-color:#111
-}
-.search{
-width:260px;
-padding:12px 14px;
-border-radius:9px;
+padding:10px 16px;
+border-radius:999px;
 border:1px solid var(--line);
 background:#0b0b0b;
-color:white;
+color:#aaa;
+font-size:11px;
+font-weight:800
+}
+
+.filter.active,
+.filter:hover{
+background:var(--gold2);
+color:#111;
+border-color:var(--gold2)
+}
+
+.search{
+width:280px;
+background:#0b0b0b;
+border:1px solid var(--line);
+color:#fff;
+border-radius:10px;
+padding:13px 15px;
 outline:none
 }
 
 /* PRODUCTS */
+
 .products{
 display:grid;
 grid-template-columns:repeat(4,1fr);
-gap:15px
+gap:16px
 }
+
 .product{
-background:linear-gradient(145deg,#13120f,#080808);
+position:relative;
 border:1px solid var(--line);
-border-radius:17px;
+background:linear-gradient(145deg,#12110f,#080808);
+border-radius:18px;
 overflow:hidden;
-transition:.25s;
-position:relative
+transition:.3s
 }
+
 .product:hover{
-transform:translateY(-6px);
-border-color:var(--gold2)
+transform:translateY(-7px);
+border-color:rgba(255,213,120,.65)
 }
+
 .badge{
 position:absolute;
 z-index:2;
-top:10px;
-left:10px;
-background:#080808;
+left:12px;
+top:12px;
+background:#0a0a0a;
 border:1px solid var(--gold);
 color:var(--gold2);
-padding:6px 8px;
 font-size:9px;
-border-radius:6px
+font-weight:900;
+padding:7px 9px;
+border-radius:8px
 }
-.photo{
-height:215px;
+
+.pimg{
+height:220px;
+background:#080808;
 display:grid;
 place-items:center;
-background:#080808;
-padding:15px
+padding:18px;
+overflow:hidden
 }
-.photo img{
-width:100%;
-height:100%;
+
+.pimg img{
+max-width:100%;
+max-height:100%;
 object-fit:contain;
-transition:.3s
+transition:.45s
 }
-.product:hover .photo img{
-transform:scale(1.07)
+
+.product:hover .pimg img{
+transform:scale(1.08)
 }
-.info{padding:16px}
-.info h3{
-font:19px Georgia,serif;
+
+.pbody{
+padding:17px
+}
+
+.pbody h3{
+font:20px Georgia,serif;
 margin:0 0 5px
 }
+
 .type{
-font-size:10px;
-color:#81796c
+font-size:11px;
+color:#8d877b
 }
-.stars{
-color:#ffd45e;
-margin:9px 0;
-font-size:12px
+
+.rating{
+color:#ffd15c;
+font-size:12px;
+margin:10px 0
 }
+
 .price{
 display:flex;
-gap:8px;
-align-items:center
+align-items:center;
+gap:8px
 }
+
 .price strong{
-font-size:19px;
-color:var(--gold2)
+font-size:20px;
+color:#ffe08a
 }
+
 .old{
-color:#625c52;
 text-decoration:line-through;
-font-size:11px
+color:#665f55;
+font-size:12px
 }
+
+/* CART BUTTON */
+
 .add{
 width:100%;
-margin-top:12px;
-padding:11px;
+margin-top:13px;
+padding:12px;
+border-radius:9px;
 border:1px solid var(--gold);
-border-radius:8px;
-background:linear-gradient(135deg,#bd7400,#ffe08a);
+background:linear-gradient(135deg,#bc7200,#ffd96f);
 color:#111;
-font-weight:bold
+font-weight:900;
+transition:.25s
+}
+
+.add.added{
+background:linear-gradient(135deg,#0d7a45,#38d98a);
+border-color:#58f0a6;
+color:#fff;
+box-shadow:0 0 22px rgba(56,217,138,.22)
+}
+
+.cart-qty{
+font-weight:900;
+margin-left:4px
 }
 
 /* STORY */
+
 .story{
 display:grid;
 grid-template-columns:1fr 1fr;
 gap:40px;
 align-items:center
 }
-.story img{
-width:100%;
-border-radius:18px;
-border:1px solid var(--line)
+
+.story-img{
+border:1px solid var(--line);
+border-radius:20px;
+overflow:hidden
 }
+
+.story-img img{
+display:block;
+width:100%
+}
+
+.story h2{
+font:clamp(42px,6vw,68px)/.95 Georgia,serif;
+margin:12px 0
+}
+
+.story h2 span{
+color:var(--gold2)
+}
+
 .story p{
 color:#999184;
 line-height:1.8;
 font-size:14px
 }
+
 .perks{
 display:grid;
 grid-template-columns:repeat(3,1fr);
-gap:10px;
-margin-top:22px
+gap:12px;
+margin-top:25px
 }
+
 .perk{
-padding:16px;
 border:1px solid var(--line);
-border-radius:12px;
-background:#0a0a0a
+border-radius:14px;
+padding:18px;
+background:#0b0b0b
 }
-.perk b{display:block}
+
 .perk small{
-display:block;
 color:#777;
-margin-top:6px;
+margin-top:8px;
+display:block;
 line-height:1.5
 }
 
 /* FOOTER */
-footer{
+
+.footer{
 border-top:1px solid var(--line);
-background:#020202;
-padding:45px 0 20px
-}
-footer img{
-width:100%;
-max-height:300px;
-object-fit:cover;
-border-radius:16px;
-border:1px solid var(--line)
-}
-.footerBottom{
-display:flex;
-justify-content:space-between;
-margin-top:18px;
-color:#666;
-font-size:10px
+padding:50px 0 20px;
+background:#020202
 }
 
-/* DRAWER */
-.overlay{
-position:fixed;
-inset:0;
-background:rgba(0,0,0,.65);
-z-index:1500;
-display:none
+.footer img{
+width:100%;
+max-height:330px;
+object-fit:cover;
+border-radius:18px;
+border:1px solid var(--line)
 }
-.overlay.show{display:block}
+
+.footer-bottom{
+display:flex;
+justify-content:space-between;
+gap:20px;
+color:#777;
+font-size:11px;
+margin-top:20px
+}
+
+/* CART DRAWER */
+
 .drawer{
 position:fixed;
+z-index:3000;
 right:0;
 top:0;
 height:100dvh;
 width:min(430px,100%);
 background:#070707;
-z-index:2000;
 border-left:1px solid var(--line);
 transform:translateX(105%);
-transition:.35s;
+transition:.4s;
+box-shadow:-25px 0 80px rgba(0,0,0,.6);
 display:flex;
 flex-direction:column
 }
-.drawer.open{transform:none}
-.drawerHead{
+
+.drawer.open{
+transform:none
+}
+
+.drawer-head{
 padding:20px;
 border-bottom:1px solid var(--line);
 display:flex;
-justify-content:space-between
+justify-content:space-between;
+align-items:center
 }
-.drawerHead h3{
+
+.drawer-head h3{
 margin:0;
 font:25px Georgia,serif
 }
+
 .close{
-background:none;
 border:0;
+background:none;
 color:#fff;
 font-size:25px
 }
-.cartList{
+
+.cart-list{
 flex:1;
 overflow:auto;
 padding:15px
 }
-.cartItem{
+
+.cart-item{
 display:grid;
-grid-template-columns:70px 1fr auto;
-gap:10px;
-padding:13px 0;
+grid-template-columns:78px 1fr auto;
+gap:12px;
+padding:14px 0;
 border-bottom:1px solid #1b1b1b
 }
-.cartItem img{
-width:70px;
-height:70px;
+
+.cart-item img{
+width:78px;
+height:78px;
 object-fit:contain;
-background:#0c0c0c;
 border:1px solid var(--line);
-border-radius:10px
+border-radius:12px;
+background:#0d0d0d
 }
-.cartItem h4{
+
+.cart-item h4{
 margin:0 0 5px;
-font-size:12px
+font-size:13px
 }
+
 .cp{
 color:var(--gold2);
-font-weight:bold;
-font-size:12px
+font-weight:900;
+font-size:13px
 }
+
+.item-total{
+font-size:11px;
+color:#aaa;
+margin-top:3px
+}
+
 .qty{
 display:flex;
 gap:7px;
 align-items:center;
-margin-top:8px
+margin-top:9px
 }
+
 .qty button{
-width:24px;
-height:24px;
+width:25px;
+height:25px;
+border-radius:6px;
 border:1px solid var(--line);
-border-radius:5px;
 background:#111;
 color:#fff
 }
+
 .del{
 border:0;
 background:none;
 color:#777
 }
-.drawerFoot{
+
+.remove-label{
+font-size:9px;
+display:block;
+margin-top:3px
+}
+
+.drawer-foot{
 padding:18px;
 border-top:1px solid var(--line)
 }
-.totalrow{
+
+.totals{
 display:flex;
 justify-content:space-between;
 margin:7px 0;
 color:#aaa
 }
-.totalrow strong{color:var(--gold2)}
+
+.totals strong{
+color:var(--gold2)
+}
+
 .checkout{
 width:100%;
 margin-top:12px
 }
 
+.note{
+font-size:9px;
+color:#666;
+line-height:1.5;
+margin-top:10px
+}
+
+/* OVERLAY */
+
+.overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.72);
+z-index:2500;
+display:none
+}
+
+.overlay.show{
+display:block
+}
+
 /* MODAL */
+
 .modal{
 position:fixed;
 inset:0;
-z-index:2500;
+z-index:4000;
 display:none;
 align-items:center;
 justify-content:center;
 padding:15px
 }
-.modal.show{display:flex}
-.modalBox{
+
+.modal.show{
+display:flex
+}
+
+.modal-box{
 width:min(800px,100%);
 max-height:90vh;
 overflow:auto;
 background:#090909;
 border:1px solid var(--line);
 border-radius:18px;
-padding:20px;
+padding:22px;
 position:relative
 }
-.modalTop{
+
+.modal-top{
 display:flex;
 justify-content:space-between;
 align-items:center
 }
-.productView{
+
+.modal-product{
 display:grid;
 grid-template-columns:1fr 1fr;
 gap:25px;
 align-items:center;
 margin-top:15px
 }
-.productView img{
+
+.modal-product img{
 width:100%;
 max-height:420px;
 object-fit:contain;
 background:#050505;
 border-radius:15px
 }
-.productView h3{
-font:34px Georgia,serif;
-margin-top:0
+
+.modal-product h3{
+font:34px Georgia,serif
 }
-.productView p{
+
+.modal-product p{
 color:#999;
 line-height:1.7
 }
 
-/* CHECKOUT */
-.form{
-display:grid;
-gap:10px;
-margin-top:15px
-}
-.form input{
-width:100%;
-padding:13px;
-border-radius:8px;
-border:1px solid var(--line);
-background:#0d0d0d;
-color:#fff;
-outline:none
-}
-.loc{
-display:flex;
-gap:7px
-}
-.loc button{
-white-space:nowrap;
-border:1px solid var(--gold);
-background:#111;
-color:var(--gold2);
-border-radius:8px;
-padding:0 12px
-}
-.status{
-font-size:10px;
-color:#777
-}
-
 /* TOAST */
+
 .toast{
 position:fixed;
 bottom:25px;
 left:50%;
-transform:translate(-50%,120px);
+transform:translate(-50%,130px);
 z-index:5000;
-background:#111;
+background:#101010;
 border:1px solid var(--gold);
 color:var(--gold2);
-padding:13px 18px;
+padding:13px 20px;
 border-radius:10px;
 font-size:12px;
-transition:.3s
+font-weight:700;
+transition:.35s;
+box-shadow:0 10px 40px rgba(0,0,0,.6)
 }
-.toast.show{transform:translate(-50%,0)}
+
+.toast.show{
+transform:translate(-50%,0)
+}
+
+/* FLYING PRODUCT */
+
+.fly{
+position:fixed;
+z-index:5001;
+width:80px;
+height:80px;
+object-fit:contain;
+pointer-events:none;
+transition:1s cubic-bezier(.2,.8,.2,1);
+border-radius:12px
+}
+
+.spark{
+position:fixed;
+z-index:5002;
+width:6px;
+height:6px;
+border-radius:50%;
+background:var(--gold2);
+pointer-events:none;
+animation:spark .9s ease-out forwards
+}
+
+@keyframes spark{
+to{
+transform:translate(var(--dx),var(--dy)) scale(0);
+opacity:0
+}
+}
 
 /* MOBILE */
+
 @media(max-width:900px){
-.links{display:none}
+
+.navlinks{
+display:none
+}
+
 .hero{
 grid-template-columns:1fr;
 padding:50px 0
 }
-.heroArt{order:-1}
-.categories{grid-template-columns:repeat(2,1fr)}
-.products{grid-template-columns:repeat(2,1fr)}
-.story{grid-template-columns:1fr}
-.perks{grid-template-columns:1fr}
-.head{
+
+.hero-art{
+order:-1;
+min-height:330px
+}
+
+.hero-art img{
+width:100%
+}
+
+.categories{
+grid-template-columns:repeat(2,1fr)
+}
+
+.products{
+grid-template-columns:repeat(2,1fr)
+}
+
+.story{
+grid-template-columns:1fr
+}
+
+.section-head{
 display:block
 }
-.head p{margin-top:12px}
-.shopbar{
+
+.section-head p{
+margin-top:12px
+}
+
+.toolbar{
 display:block
 }
+
 .search{
 width:100%;
 margin-top:12px
 }
+
 }
 
 @media(max-width:520px){
-.wrap{width:min(100% - 20px,1150px)}
-.top{font-size:9px}
-.logo strong{font-size:18px}
-.logo small{font-size:6px}
-.logo img{width:42px;height:42px}
-.nav{height:62px}
-.hero h1{font-size:58px}
-.hero p{font-size:13px}
-section{padding:60px 0}
-.products{gap:9px}
-.photo{height:165px;padding:10px}
-.info{padding:12px}
-.info h3{font-size:16px}
-.price strong{font-size:16px}
-.add{font-size:11px;padding:10px}
-.productView{grid-template-columns:1fr}
-.productView img{max-height:280px}
+
+.wrap{
+width:calc(100% - 20px)
+}
+
+.topbar{
+font-size:8px
+}
+
+.topbar .wrap span:last-child{
+display:none
+}
+
+.brand b{
+font-size:18px
+}
+
+.brand small{
+font-size:6px
+}
+
+.brand img{
+width:42px;
+height:42px
+}
+
+.navin{
+height:62px
+}
+
+.hero h1{
+font-size:58px
+}
+
+.hero p{
+font-size:13px
+}
+
+.section{
+padding:60px 0
+}
+
+.products{
+gap:9px
+}
+
+.pimg{
+height:165px;
+padding:10px
+}
+
+.pbody{
+padding:12px
+}
+
+.pbody h3{
+font-size:16px
+}
+
+.price strong{
+font-size:16px
+}
+
+.add{
+font-size:11px;
+padding:10px
+}
+
+.modal-product{
+grid-template-columns:1fr
+}
+
+.modal-product img{
+max-height:280px
+}
+
 }
 </style>
 </head>
 
 <body>
 
-<!-- INTRO -->
 <div id="intro">
-<div class="introBox">
-<img src="hemzo-logo.png" alt="HEMZO">
-<p>RESIN ART & CRAFTS</p>
+<div class="intro-inner">
+<img class="intro-logo" src="hemzo-logo.png" alt="HEMZO">
+<div class="intro-text">RESIN ART & CRAFTS</div>
 </div>
 </div>
 
-<!-- TOP BAR -->
-<div class="top">
+<div class="topbar">
 <div class="wrap">
-<span>HANDCRAFTED WITH PRECISION</span>
-<span>✦ HEMZO PREMIUM COLLECTION ✦</span>
+<span>♥ HANDCRAFTED WITH LOVE &nbsp; 🇮🇳 MADE IN INDIA</span>
+<span class="gold">✦ FREE DELIVERY ON ORDERS ABOVE ₹999 ✦</span>
+<span>◷ TRACK ORDER &nbsp; ♙ LOGIN</span>
 </div>
 </div>
 
-<!-- NAV -->
-<nav>
-<div class="wrap nav">
+<header class="nav">
+<div class="wrap navin">
 
-<a href="#home" class="logo">
+<a class="brand" href="#home">
 <img src="hemzo-logo.png" alt="HEMZO Logo">
-<div>
-<strong>HEMZO</strong>
+<span>
+<b>HEMZO</b>
 <small>RESIN ART & CRAFTS</small>
-</div>
+</span>
 </a>
 
-<div class="links">
+<nav class="navlinks">
 <a href="#home">HOME</a>
-<a href="#shop">SHOP</a>
-<a href="#story">OUR STORY</a>
+<a href="#products">SHOP</a>
+<a href="#categories">CATEGORIES</a>
+<a href="#story">ABOUT</a>
 <a href="#contact">CONTACT</a>
-</div>
+</nav>
 
-<button class="navbtn" onclick="openCart()">
+<div class="nav-actions">
+
+<button class="iconbtn" onclick="focusSearch()">
+⌕
+</button>
+
+<button class="iconbtn" id="cartBtn" onclick="openCart()">
 🛒
 <span class="count" id="cartCount">0</span>
 </button>
 
 </div>
-</nav>
+</div>
+</header>
 
-<!-- HERO -->
-<main id="home">
+<main>
 
-<section class="hero wrap">
+<section class="hero wrap" id="home">
 
 <div>
-<div class="tag">HANDCRAFTED • UNIQUE • PREMIUM</div>
+
+<div class="eyebrow">
+✦ HEMZO SIGNATURE COLLECTION
+</div>
 
 <h1>
-CREATE.<br>
-< span>GLOW.</span><br>
-INSPIRE.
+Art that<br>
+<span>comes alive.</span>
 </h1>
 
 <p>
-Discover handcrafted resin creations designed to turn
-ordinary moments into something unforgettable.
-Every HEMZO piece carries its own character, color and story.
+Handcrafted resin jewellery, flower pendants and
+animal-inspired creations — designed so every piece
+feels like a story of its own.
 </p>
 
-<div class="actions">
-<a class="btn" href="#shop">EXPLORE COLLECTION →</a>
-<a class="btn dark" href="#story">DISCOVER HEMZO</a>
-</div>
+<div class="hero-buttons">
+<a class="btn" href="#products">
+SHOP COLLECTION →
+</a>
+
+<a class="btn dark" href="#categories">
+VIEW CATEGORIES
+</a>
 </div>
 
-<div class="heroArt">
-<img src="hemzo-hero.png" alt="HEMZO Resin Art">
+</div>
+
+<div class="hero-art">
+<img src="hemzo-hero.png" alt="HEMZO signature artwork">
 </div>
 
 </section>
 
-<!-- CATEGORIES -->
-<section>
+<section class="section" id="categories">
+
 <div class="wrap">
 
-<div class="head">
+<div class="section-head">
+
 <div>
 <div class="kicker">DISCOVER</div>
 <h2>SHOP BY CATEGORY</h2>
 </div>
+
 <p>
-From colorful resin earrings to future HEMZO creations,
-discover handcrafted products made to stand apart.
+Explore handcrafted HEMZO creations made with
+resin, colour, imagination and attention to detail.
 </p>
+
 </div>
 
 <div class="categories">
 
-<div class="category" onclick="filterCategory('Earrings')">
+<div class="cat" onclick="filterCategory('Earrings')">
 <div class="emoji">💎</div>
 <b>Resin Earrings</b>
 <small>Handcrafted drops</small>
 </div>
 
-<div class="category" onclick="filterCategory('flower')">
+<div class="cat" onclick="filterCategory('flower')">
 <div class="emoji">🌸</div>
 <b>Floral</b>
 <small>Nature inspired</small>
 </div>
 
-<div class="category" onclick="filterCategory('wave')">
+<div class="cat" onclick="filterCategory('wave')">
 <div class="emoji">🌊</div>
 <b>Ocean</b>
 <small>Wave inspired</small>
 </div>
 
-<div class="category" onclick="filterCategory('galaxy')">
+<div class="cat" onclick="filterCategory('galaxy')">
 <div class="emoji">🌌</div>
 <b>Galaxy</b>
 <small>Cosmic designs</small>
 </div>
 
-<div class="category" onclick="filterCategory('All')">
+<div class="cat" onclick="filterCategory('All')">
 <div class="emoji">✨</div>
 <b>All Creations</b>
 <small>Explore everything</small>
 </div>
 
 </div>
+
 </div>
 </section>
 
-<!-- SHOP -->
-<section id="shop">
+<section class="section" id="products">
+
 <div class="wrap">
 
-<div class="head">
+<div class="section-head">
+
 <div>
 <div class="kicker">THE COLLECTION</div>
 <h2>FEATURED CREATIONS</h2>
 </div>
+
 <p>
-Small-batch handmade pieces. Each creation is designed
-to feel different from the next.
+Small-batch handmade pieces designed to feel
+different from the next.
 </p>
+
 </div>
 
-<div class="shopbar">
+<div class="toolbar">
 
 <div class="filters">
-<button class="filter active" data-filter="All">ALL</button>
-<button class="filter" data-filter="Earrings">EARRINGS</button>
-<button class="filter" data-filter="flower">FLORAL</button>
-<button class="filter" data-filter="wave">OCEAN</button>
-<button class="filter" data-filter="galaxy">GALAXY</button>
+
+<button class="filter active" data-cat="All">
+ALL
+</button>
+
+<button class="filter" data-cat="Earrings">
+EARRINGS
+</button>
+
+<button class="filter" data-cat="flower">
+FLORAL
+</button>
+
+<button class="filter" data-cat="wave">
+OCEAN
+</button>
+
+<button class="filter" data-cat="galaxy">
+GALAXY
+</button>
+
 </div>
 
 <input
@@ -850,57 +1193,64 @@ oninput="renderProducts()">
 
 </div>
 
-<div class="products" id="products"></div>
+<div class="products" id="productGrid"></div>
 
 </div>
 </section>
 
-<!-- STORY -->
-<section id="story">
-<div class="wrap story">
+<section class="section" id="story">
 
-<div>
+<div class="wrap">
+
+<div class="story">
+
+<div class="story-img">
 <img src="earrings-grid.png" alt="HEMZO Collection">
 </div>
 
 <div>
+
 <div class="kicker">THE HEMZO STORY</div>
 
 <h2>
-MADE BY HAND.<br>
-<span>MADE TO MATTER.</span>
+Small pieces.<br>
+<span>Big emotions.</span>
 </h2>
 
 <p>
 HEMZO is built around one simple idea:
-ordinary materials can become extraordinary creations
-when imagination meets craftsmanship.
+handmade art should feel personal.
+Every resin creation is designed with attention
+to detail, texture, colour and character.
 </p>
 
 <p>
-Every piece is created with attention to detail,
-color, texture and individuality. HEMZO begins with resin art
-and is designed to grow into a wider creative brand.
+From resin earrings to future home, gift and craft
+collections, HEMZO is designed to grow into a
+premium creative brand.
 </p>
 
 <div class="perks">
 
 <div class="perk">
-<b>✦ Handmade</b>
-<small>Created with care and attention.</small>
+<b>✦ HANDCRAFTED</b>
+<small>Made with patience and attention to detail.</small>
 </div>
 
 <div class="perk">
-<b>✦ Unique</b>
-<small>Every design has its own identity.</small>
+<b>✦ UNIQUE</b>
+<small>Every piece carries its own character.</small>
 </div>
 
 <div class="perk">
-<b>✦ Premium</b>
-<small>Designed to feel special.</small>
+<b>✦ PERSONAL</b>
+<small>Custom creations for meaningful moments.</small>
 </div>
 
 </div>
+
+</div>
+
 </div>
 
 </div>
@@ -908,678 +1258,179 @@ and is designed to grow into a wider creative brand.
 
 </main>
 
-<!-- FOOTER -->
-<footer id="contact">
+<footer class="footer" id="contact">
+
 <div class="wrap">
 
-<img src="hemzo-footer.png" alt="HEMZO">
+<img src="hemzo-footer.png" alt="HEMZO Resin Art & Crafts">
 
-<div class="footerBottom">
-<span>© 2026 HEMZO. All Rights Reserved.</span>
-<span>RESIN ART • CRAFTS • CREATIVITY</span>
+<div style="margin-top:18px;color:#aaa;font-size:12px">
+WhatsApp Orders:
+<a
+href="https://wa.me/919121365438"
+target="_blank"
+rel="noopener"
+style="color:#ffe08a;font-weight:900">
++91 9121365438
+</a>
+</div>
+
+<div class="footer-bottom">
+
+<span>
+© 2026 HEMZO Resin Art & Crafts.
+Made with ♥ for art lovers.
+</span>
+
+<span>
+WhatsApp:
+<b class="gold">+91 9121365438</b>
+</span>
+
 </div>
 
 </div>
+
 </footer>
 
-<!-- OVERLAY -->
 <div class="overlay" id="overlay" onclick="closeAll()"></div>
 
-<!-- CART -->
 <aside class="drawer" id="drawer">
 
-<div class="drawerHead">
-<h3>Your Collection <span id="drawerCount">(0)</span></h3>
+<div class="drawer-head">
+
+<h3>
+Your Cart
+<span class="gold" id="drawerCount">(0)</span>
+</h3>
+
 <button class="close" onclick="closeCart()">×</button>
+
 </div>
 
-<div class="cartList" id="cartList"></div>
+<div class="cart-list" id="cartList"></div>
 
-<div class="drawerFoot">
+<div class="drawer-foot">
 
-<div class="totalrow">
+<div class="totals">
 <span>Subtotal</span>
 <strong id="subtotal">₹0</strong>
 </div>
 
-<div class="totalrow">
+<div class="totals">
 <span>Delivery</span>
 <strong id="delivery">FREE</strong>
 </div>
 
-<div class="totalrow">
-<b>TOTAL</b>
+<div class="totals" style="font-size:18px">
+<span>Total</span>
 <strong id="total">₹0</strong>
 </div>
 
 <button class="btn checkout" onclick="openCheckout()">
-PROCEED TO ORDER →
+PROCEED TO CHECKOUT →
 </button>
 
+<div class="note">
+Delivery ₹79 below ₹999.
+FREE delivery at ₹999+.
 </div>
+
+</div>
+
 </aside>
 
-<!-- PRODUCT MODAL -->
 <div class="modal" id="productModal">
 
-<div class="modalBox">
+<div class="modal-box">
 
-<div class="modalTop">
+<div class="modal-top">
 <b>HEMZO CREATION</b>
 <button class="close" onclick="closeProduct()">×</button>
 </div>
 
-<div class="productView" id="productView"></div>
+<div class="modal-product" id="modalBody"></div>
 
 </div>
+
 </div>
 
-<!-- CHECKOUT -->
 <div class="modal" id="checkoutModal">
 
-<div class="modalBox">
+<div class="modal-box">
 
-<div class="modalTop">
+<div class="modal-top">
+
 <div>
 <div class="kicker">FINAL STEP</div>
-<h2 style="font-size:38px">PLACE ORDER</h2>
+<h2 style="font:38px Georgia,serif;margin:8px 0">
+PLACE ORDER
+</h2>
 </div>
+
 <button class="close" onclick="closeCheckout()">×</button>
+
 </div>
 
 <p style="color:#888;font-size:13px">
-Enter your delivery details. Your order will be sent directly to HEMZO WhatsApp.
+Enter your delivery details.
+Your order will be sent directly to HEMZO WhatsApp.
 </p>
 
-<div class="form">
+<div style="display:grid;gap:10px">
 
-<input id="name" placeholder="Full Name *">
-<input id="phone" placeholder="Phone Number *" type="tel">
-<input id="address" placeholder="Complete Address *">
-<input id="pin" placeholder="Pincode *" inputmode="numeric">
+<input id="cname" placeholder="Full Name *">
+<input id="cphone" placeholder="Phone Number *" type="tel">
+<input id="caddress" placeholder="Complete Address *">
+<input id="cpin" placeholder="Pincode *" inputmode="numeric">
 
-<div class="loc">
-<input id="location" placeholder="GPS location optional" readonly>
-<button onclick="getLocation()">📍 GPS</button>
+<div style="display:flex;gap:7px">
+
+<input
+id="clocation"
+placeholder="GPS location optional"
+readonly
+style="flex:1;background:#0b0b0b;color:#fff;border:1px solid var(--line);padding:13px;border-radius:8px">
+
+<button
+class="btn"
+onclick="getLocation()"
+style="padding:10px 14px">
+📍 GPS
+</button>
+
 </div>
 
-<div class="status" id="locationStatus">
+<div id="locstatus" style="font-size:10px;color:#777">
 GPS location is optional.
 </div>
 
-<button class="btn" onclick="sendOrder()">
+<button class="btn" onclick="sendWhatsAppOrder()">
 PLACE ORDER ON WHATSAPP →
 </button>
 
 </div>
 
 </div>
+
 </div>
 
-<!-- TOAST -->
-<div class="toast" id="toast">Added to cart</div>
+<div class="toast" id="toast">
+<span id="toastText"></span>
+</div>
 
 <script>
 
-/* =========================
-   HEMZO PRODUCTS
-========================= */
-
-const products = [
-
-["Teardrop Flower","01.png",499,"Earrings","flower","BEST SELLER"],
-["Purple Bloom","02.png",599,"Earrings","flower","NEW"],
-["Ocean Heart","03.png",549,"Earrings","wave","TRENDING"],
-["Pink Garden","04.png",599,"Earrings","flower","NEW"],
-["Moon & Star","05.png",649,"Earrings","galaxy",""],
-["Aqua Gold","06.png",549,"Earrings","wave",""],
-["Ice Drop","07.png",499,"Earrings","ice",""],
-["Red Baby's Breath","08.png",599,"Earrings","flower",""],
-["Galaxy Sphere","09.png",649,"Earrings","galaxy",""],
-["Lavender Drop","10.png",499,"Earrings","flower",""],
-["Blue Heart","11.png",549,"Earrings","wave",""],
-["Blue Bar","12.png",529,"Earrings","ice",""],
-["Beach Wave","13.png",599,"Earrings","wave",""],
-["Emerald Gem","14.png",699,"Earrings","galaxy","PREMIUM"],
-["Cherry Blossom","15.png",599,"Earrings","flower",""],
-["Butterfly Heart","16.png",649,"Earrings","butterfly",""],
-["Forget-Me-Not","17.png",549,"Earrings","flower",""],
-["Mini Wave","18.png",499,"Earrings","wave",""],
-["Sunset Bar","19.png",579,"Earrings","galaxy",""],
-["Green Drop","20.png",549,"Earrings","flower",""]
-
-];
-
-let cart = JSON.parse(localStorage.getItem("hemzoCart") || "[]");
-let activeFilter = "All";
-
-/* RUPEE */
-
-function money(value){
-return "₹" + Number(value).toLocaleString("en-IN");
-}
-
-/* SAVE */
-
-function saveCart(){
-localStorage.setItem("hemzoCart",JSON.stringify(cart));
-updateCart();
-}
-
-/* PRODUCTS */
-
-function renderProducts(){
-
-const grid = document.getElementById("products");
-const query = document.getElementById("search").value.toLowerCase();
-
-grid.innerHTML = "";
-
-products.forEach((p,index)=>{
-
-const name = p[0];
-const image = p[1];
-const price = p[2];
-const category = p[3];
-const effect = p[4];
-const badge = p[5];
-
-let match = true;
-
-if(activeFilter !== "All"){
-
-if(activeFilter === "Earrings"){
-match = category === "Earrings";
-}else{
-match =
-name.toLowerCase().includes(activeFilter.toLowerCase()) ||
-effect.toLowerCase() === activeFilter.toLowerCase();
-}
-
-}
-
-if(query && !name.toLowerCase().includes(query)){
-match = false;
-}
-
-if(!match)return;
-
-const card = document.createElement("article");
-card.className = "product";
-
-card.innerHTML = `
-
-${badge ? `<span class="badge">${badge}</span>` : ""}
-
-<div class="photo" onclick="openProduct(${index})">
-<img src="${image}" alt="${name}" loading="lazy">
-</div>
-
-<div class="info">
-
-<h3>${name}</h3>
-
-<div class="type">
-Handcrafted resin earrings
-</div>
-
-<div class="stars">
-★★★★★
-</div>
-
-<div class="price">
-<strong>${money(price)}</strong>
-<span class="old">${money(price+100)}</span>
-</div>
-
-<button class="add" onclick="addToCart(${index})">
-🛒 ADD TO CART
-</button>
-
-</div>
-`;
-
-grid.appendChild(card);
-
-});
-
-}
-
-/* FILTER */
-
-function filterCategory(category){
-
-activeFilter = category;
-
-document.querySelectorAll(".filter").forEach(button=>{
-button.classList.toggle(
-"active",
-button.dataset.filter === category
-);
-});
-
-document.getElementById("shop").scrollIntoView({
-behavior:"smooth"
-});
-
-renderProducts();
-}
-
-/* FILTER BUTTONS */
-
-document.querySelectorAll(".filter").forEach(button=>{
-
-button.addEventListener("click",()=>{
-
-activeFilter = button.dataset.filter;
-
-document.querySelectorAll(".filter").forEach(b=>{
-b.classList.remove("active");
-});
-
-button.classList.add("active");
-
-renderProducts();
-
-});
-
-});
-
-/* CART ADD */
-
-function addToCart(index){
-
-const found = cart.find(item=>item.i === index);
-
-if(found){
-found.q++;
-}else{
-cart.push({
-i:index,
-q:1
-});
-}
-
-saveCart();
-
-toast(products[index][0] + " added to cart ✦");
-
-}
-
-/* CART UPDATE */
-
-function updateCart(){
-
-const count = cart.reduce((sum,item)=>sum+item.q,0);
-
-document.getElementById("cartCount").textContent = count;
-document.getElementById("drawerCount").textContent = "(" + count + ")";
-
-const list = document.getElementById("cartList");
-
-list.innerHTML = "";
-
-let subtotal = 0;
-
-cart.forEach(item=>{
-
-const p = products[item.i];
-
-subtotal += p[2] * item.q;
-
-const row = document.createElement("div");
-
-row.className = "cartItem";
-
-row.innerHTML = `
-
-<img src="${p[1]}" alt="${p[0]}">
-
-<div>
-<h4>${p[0]}</h4>
-
-<div class="cp">${money(p[2])}</div>
-
-<div class="qty">
-<button onclick="changeQty(${item.i},-1)">−</button>
-<b>${item.q}</b>
-<button onclick="changeQty(${item.i},1)">+</button>
-</div>
-</div>
-
-<button class="del" onclick="removeItem(${item.i})">
-🗑
-</button>
-`;
-
-list.appendChild(row);
-
-});
-
-if(cart.length === 0){
-
-list.innerHTML = `
-<div style="text-align:center;color:#777;padding:70px 10px">
-Your collection is waiting for something beautiful ✦
-</div>
-`;
-
-}
-
-const delivery =
-subtotal === 0 ? 0 :
-subtotal >= 999 ? 0 : 79;
-
-document.getElementById("subtotal").textContent = money(subtotal);
-document.getElementById("delivery").textContent =
-delivery === 0 && subtotal > 0 ? "FREE" : money(delivery);
-document.getElementById("total").textContent =
-money(subtotal + delivery);
-
-}
-
-/* QUANTITY */
-
-function changeQty(index,change){
-
-const item = cart.find(x=>x.i===index);
-
-if(!item)return;
-
-item.q += change;
-
-if(item.q <= 0){
-cart = cart.filter(x=>x.i !== index);
-}
-
-saveCart();
-
-}
-
-/* REMOVE */
-
-function removeItem(index){
-
-cart = cart.filter(x=>x.i !== index);
-
-saveCart();
-
-}
-
-/* CART OPEN */
-
-function openCart(){
-
-document.getElementById("drawer").classList.add("open");
-document.getElementById("overlay").classList.add("show");
-
-updateCart();
-
-}
-
-/* CART CLOSE */
-
-function closeCart(){
-
-document.getElementById("drawer").classList.remove("open");
-
-if(
-!document.getElementById("productModal").classList.contains("show") &&
-!document.getElementById("checkoutModal").classList.contains("show")
-){
-document.getElementById("overlay").classList.remove("show");
-}
-
-}
-
-/* PRODUCT */
-
-function openProduct(index){
-
-const p = products[index];
-
-document.getElementById("productView").innerHTML = `
-
-<div>
-<img src="${p[1]}" alt="${p[0]}">
-</div>
-
-<div>
-
-<div class="kicker">HANDCRAFTED HEMZO</div>
-
-<h3>${p[0]}</h3>
-
-<div style="font-size:22px;color:#ffe08a;font-weight:bold">
-${money(p[2])}
-</div>
-
-<p>
-A handcrafted resin creation designed with unique
-colors, textures and details. Every HEMZO piece is
-made to feel different.
-</p>
-
-<button class="btn" onclick="addToCart(${index});closeProduct()">
-ADD TO CART ✦
-</button>
-
-</div>
-`;
-
-document.getElementById("productModal").classList.add("show");
-document.getElementById("overlay").classList.add("show");
-
-}
-
-/* CLOSE PRODUCT */
-
-function closeProduct(){
-
-document.getElementById("productModal").classList.remove("show");
-
-if(!document.getElementById("drawer").classList.contains("open") &&
-!document.getElementById("checkoutModal").classList.contains("show")){
-document.getElementById("overlay").classList.remove("show");
-}
-
-}
-
-/* CHECKOUT */
-
-function openCheckout(){
-
-if(cart.length === 0){
-toast("Your cart is empty");
-return;
-}
-
-closeCart();
-
-document.getElementById("checkoutModal").classList.add("show");
-document.getElementById("overlay").classList.add("show");
-
-}
-
-function closeCheckout(){
-
-document.getElementById("checkoutModal").classList.remove("show");
-document.getElementById("overlay").classList.remove("show");
-
-}
-
-/* GPS */
-
-function getLocation(){
-
-const status = document.getElementById("locationStatus");
-
-if(!navigator.geolocation){
-
-status.textContent = "GPS is not supported by this browser.";
-return;
-
-}
-
-status.textContent = "Getting your location...";
-
-navigator.geolocation.getCurrentPosition(
-
-function(position){
-
-const lat = position.coords.latitude.toFixed(6);
-const lng = position.coords.longitude.toFixed(6);
-
-document.getElementById("location").value =
-"https://maps.google.com/?q=" + lat + "," + lng;
-
-status.textContent = "Location captured ✓";
-
-},
-
-function(){
-
-status.textContent =
-"Location permission denied. You can continue without GPS.";
-
-},
-
-{
-enableHighAccuracy:true,
-timeout:10000
-}
-
-);
-
-}
-
-/* WHATSAPP ORDER */
-
-function sendOrder(){
-
-const name =
-document.getElementById("name").value.trim();
-
-const phone =
-document.getElementById("phone").value.trim();
-
-const address =
-document.getElementById("address").value.trim();
-
-const pin =
-document.getElementById("pin").value.trim();
-
-const location =
-document.getElementById("location").value.trim();
-
-if(!name || !phone || !address || !pin){
-
-toast("Please fill all required details");
-
-return;
-
-}
-
-let subtotal = 0;
-let lines = [];
-
-cart.forEach(item=>{
-
-const p = products[item.i];
-
-subtotal += p[2] * item.q;
-
-lines.push(
-"• " + p[0] +
-" × " + item.q +
-" — " + money(p[2] * item.q)
-);
-
-});
-
-const delivery =
-subtotal >= 999 ? 0 : 79;
-
-const total = subtotal + delivery;
-
-const message =
-
-"HEMZO NEW ORDER ✦\n\n" +
-
-"Customer: " + name + "\n" +
-"Phone: " + phone + "\n" +
-"Address: " + address + "\n" +
-"Pincode: " + pin + "\n" +
-"Location: " + (location || "Not provided") + "\n\n" +
-
-"PRODUCTS\n" +
-lines.join("\n") + "\n\n" +
-
-"Subtotal: " + money(subtotal) + "\n" +
-"Delivery: " + (delivery ? money(delivery) : "FREE") + "\n" +
-"TOTAL: " + money(total) + "\n\n" +
-
-"Please confirm my HEMZO order.";
-
-const whatsapp =
-"https://wa.me/919131365438?text=" +
-encodeURIComponent(message);
-
-window.open(whatsapp,"_blank");
-
-}
-
-/* TOAST */
-
-let toastTimer;
-
-function toast(message){
-
-const box = document.getElementById("toast");
-
-box.textContent = message;
-
-box.classList.add("show");
-
-clearTimeout(toastTimer);
-
-toastTimer = setTimeout(()=>{
-box.classList.remove("show");
-},2200);
-
-}
-
-/* CLOSE ALL */
-
-function closeAll(){
-
-document.getElementById("drawer").classList.remove("open");
-document.getElementById("productModal").classList.remove("show");
-document.getElementById("checkoutModal").classList.remove("show");
-document.getElementById("overlay").classList.remove("show");
-
-}
-
-/* START */
-
-window.addEventListener("load",()=>{
-
-renderProducts();
-updateCart();
-
-setTimeout(()=>{
-
-document.getElementById("intro").style.opacity = "0";
-
-setTimeout(()=>{
-document.getElementById("intro").style.visibility = "hidden";
-},700);
-
-},700);
-
-});
-
-</script>
-
-</body>
-</html>
+const products=[
+
+['Teardrop Flower','01.png',499,'Earrings','flower','BEST SELLER'],
+['Purple Bloom','02.png',599,'Earrings','flower','NEW'],
+['Ocean Heart','03.png',549,'Earrings','wave','TRENDING'],
+['Pink Garden','04.png',599,'Earrings','flower','NEW'],
+['Moon & Star','05.png',649,'Earrings','galaxy',''],
+['Aqua Gold','06.png',549,'Earrings','wave',''],
+['Ice Drop','07.png',499,'Earrings','ice',''],
+["Red Baby's Breath",'08.png',599,'Earrings','flower',''],
+['Galaxy Sphere','09.png',649,'Earrings','galaxy',''],
+['Lavender Drop','10.png',499,'Earrings','flower',''],
+['Blue Heart','11.pn
